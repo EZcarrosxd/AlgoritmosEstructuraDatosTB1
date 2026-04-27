@@ -11,6 +11,7 @@ int main() {
 	grafo->añadirArista(10, 4);
 	grafo->añadirArista(2, 10);
 	grafo->imprimirRelaciones();
+	cout << "Probando, probando" << endl;
 	delete grafo;
 	return 0;
 }
