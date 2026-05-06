@@ -126,7 +126,10 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Conductor.h" />
     <ClInclude Include="Grafo.hpp" />
+    <ClInclude Include="Intersecion.h" />
+    <ClInclude Include="Pasajero.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
