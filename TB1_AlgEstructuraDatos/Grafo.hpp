@@ -13,6 +13,10 @@ public:
 	Grafo() {
 	}
 	~Grafo() {
+		for (auto elemento : this->mapaGrafo) {
+			delete elemento.first;
+			delete elemento.second;
+		}
 	}
 	void addInterseccion(Interseccion<T>* nuevo) {
 		this->mapaGrafo[nuevo] = new ListaEnlazadaCalles<T>();
@@ -26,7 +30,7 @@ public:
 		this->mapaGrafo[vertice2]->addLast(calle);
 	}
 	void imprimirRelaciones(void) {
-		for (auto elemento : mapaGrafo) {
+		for (auto elemento : this->mapaGrafo) {
 			elemento.first->imprimir();
 			cout << " : ";
 			elemento.second->imprimirElementos();
