@@ -1,31 +1,31 @@
 #pragma once
 #include <iostream>
 #include <map>
-#include <vector>
-using namespace std;
+#include "ListaEnlazada.hpp"
+#include "Intersecion.h"
 
 template <typename T>
 class Grafo {
 private:
-	map<T, vector<T>> mapaGrafo;
+	map<Interseccion<T>*, ListaEnlazada<T>*> mapaGrafo;
 public:
 	Grafo() {
 	}
 	~Grafo() {
 	}
-	void añadirVertice(T vertice) {
-		this->mapaGrafo[vertice] = {};
+	void addInterseccion(string id, T x, T y) {
+		Interseccion<T>* nuevo = new Interseccion<T>(id, x, y);
+		this->mapaGrafo[nuevo] = new ListaEnlazada<T>();
 	}
-	void añadirArista(T vertice1, T vertice2) {
-		this->mapaGrafo[vertice1].push_back(vertice2);
-		this->mapaGrafo[vertice2].push_back(vertice1);
+	void añadirArista(Interseccion<T> vertice1, Interseccion<T> vertice2) {
+		this->mapaGrafo[vertice1]->addLast(vertice2);
+		this->mapaGrafo[vertice2]->addLast(vertice1);
 	}
 	void imprimirRelaciones(void) {
-		for (pair<T, vector<T>> elemento : mapaGrafo) {
-			cout << elemento.first << " : ";
-			for (T arista : elemento.second) {
-				cout << arista << " ";
-			}
+		for (auto elemento : mapaGrafo) {
+			elemento.first->imprimir();
+			cout << " : ";
+			elemento.second->imprimirElementos();
 			cout << endl;
 		}
 	}

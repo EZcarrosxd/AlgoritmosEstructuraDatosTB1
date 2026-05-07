@@ -1,11 +1,12 @@
 #pragma once
 #include <string>
 
+template <typename T>
 class Calle {
 public:
     std::string idCalle;
     std::string idInterseccionOrigen;
     std::string idInterseccionDestino;
-    double distanciaMetros;
-    double factorTrafico;
+    T distanciaMetros;
+    T factorTrafico;
 };

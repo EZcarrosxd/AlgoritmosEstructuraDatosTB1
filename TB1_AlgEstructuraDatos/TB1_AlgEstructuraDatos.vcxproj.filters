@@ -50,10 +50,10 @@
     <ClInclude Include="Bloque de Gestión, Historial y Soporte.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="Nodo.hpp">
+    <ClInclude Include="ListaDoble.hpp">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="ListaDoble.hpp">
+    <ClInclude Include="ListaEnlazada.hpp">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,7 +1,14 @@
 #pragma once
-#include "Nodo.hpp"
-#include <functional> 
 #include <iostream>
+
+template <typename T>
+class Nodo {
+public:
+    T elemento;
+    Nodo<T>* siguiente;
+    Nodo<T>* anterior;
+    Nodo(T v) this->elemento(v), this->siguiente(nullptr), this->anterior(nullptr) {}
+};
 
 template <typename T>
 class ListaDoble {
@@ -11,40 +18,42 @@ private:
     int cantidad;
 
 public:
-    ListaDoble() : inicio(nullptr), fin(nullptr), cantidad(0) {}[cite:61]
+    ListaDoble() : this->inicio(nullptr), this->fin(nullptr), this->cantidad(0) {}
 
-        ~ListaDoble() {
-        while (inicio != nullptr) {
+    ~ListaDoble() {
+        while (this->inicio != nullptr) {
             eliminarInicio();
         }
     }
 
+    bool estaVacio(void) { return this->cantidad == 0; }
+
     void insertarFinal(T v) {
         Nodo<T>* nuevo = new Nodo<T>(v);
-        if (cantidad == 0) {
-            inicio = fin = nuevo;
+        if (this->estaVacio()) {
+            this->inicio = this->fin = nuevo;
         }
         else {
-            fin->siguiente = nuevo;
-            nuevo->anterior = fin;
-            fin = nuevo;
+            this->fin->siguiente = nuevo;
+            nuevo->anterior = this->fin;
+            this->fin = nuevo;
         }
-        cantidad++;
+        this->cantidad++;
     }
 
 
     void eliminarInicio() {
-        if (cantidad > 0) {
-            Nodo<T>* temp = inicio;
-            inicio = inicio->siguiente;
-            if (inicio != nullptr) {
-                inicio->anterior = nullptr;
+        if (!this->estaVacio()) {
+            Nodo<T>* temp = this->inicio;
+            this->inicio = this->inicio->siguiente;
+            if (this->inicio != nullptr) {
+                this->inicio->anterior = nullptr;
             }
             else {
-                fin = nullptr;
+                this->fin = nullptr;
             }
             delete temp;
-            cantidad--;
+            this->cantidad--;
         }
     }
 

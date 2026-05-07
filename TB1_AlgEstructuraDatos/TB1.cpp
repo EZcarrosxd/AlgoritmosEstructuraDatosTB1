@@ -1,23 +1,20 @@
 #include <iostream>
 #include "Grafo.hpp"
+#include "Intersecion.h"
 #include "Pasajero.h"
 #include "Conductor.h"
 
 int main() {
 
-    Grafo<std::string>* mapaCiudad = new Grafo<std::string>();
-
-    mapaCiudad->añadirVertice("Punto_A");
-    mapaCiudad->añadirVertice("Punto_B");
-    mapaCiudad->añadirVertice("Punto_C");
-
-    mapaCiudad->añadirArista("Punto_A", "Punto_B");
-    mapaCiudad->añadirArista("Punto_C", "Punto_B");
-    mapaCiudad->añadirArista("Punto_A", "Punto_C");
+    srand(time(NULL));
+    Grafo<int>* mapaCiudad = new Grafo<int>();
+    for (int i = 0; i < 3; i++) {
+        mapaCiudad->addInterseccion(to_string(97 + rand() % 26), rand() % 100, rand() % 100);
+    }
 
     mapaCiudad->imprimirRelaciones();
 
-    Conductor* conductor1 = new Conductor("Carlos", -12.046, -77.042, "Punto_A");
+    Conductor<float>* conductor1 = new Conductor<float>("Carlos", -12.046, -77.042, "Punto_A");
     Pasajero* pasajero1 = new Pasajero("Adrian", -12.050, -77.045, "Punto_C");
 
     std::cout << "El conductor " << conductor1->getNombre()
@@ -30,6 +27,7 @@ int main() {
     delete conductor1;
     delete pasajero1;
 
-	system("pause");
+    system("pause");
+
     return 0;
 }
