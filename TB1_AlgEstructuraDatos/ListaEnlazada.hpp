@@ -1,33 +1,33 @@
 #pragma once
 #include <iostream>
-#include "Intersecion.h"
+#include "Calle.h"
 
 template <typename T>
-class Nodo {
+class NodoCalle {
 public:
-	Interseccion<T> valor;
-	Nodo* siguiente;
-	Nodo(Interseccion<T>& valor) {
+	Calle<T> valor;
+	NodoCalle* siguiente;
+	NodoCalle(Calle<T>& valor) {
 		this->valor = valor;
 		this->siguiente = nullptr;
 	}
-	Nodo(Interseccion<T>& valor, Nodo* siguiente) {
+	NodoCalle(Calle<T>& valor, NodoCalle* siguiente) {
 		this->valor = valor;
 		this->siguiente = siguiente;
 	}
 };
 
 template <typename T>
-class ListaEnlazada {
+class ListaEnlazadaCalles {
 private:
-	Nodo<T>* head;
+	NodoCalle<T>* head;
 	int size;
-	Nodo<T>* nodoEn(int pos) {
+	NodoCalle<T>* nodoEn(int pos) {
 		if (pos >= this->size) {
 			return nullptr;
 		}
 		int indice = 0;
-		Nodo<T>* aux = this->head;
+		NodoCalle<T>* aux = this->head;
 		while (indice < pos) {
 			aux = aux->siguiente;
 			indice++;
@@ -35,13 +35,13 @@ private:
 		return aux;
 	}
 public:
-	ListaEnlazada() {
+	ListaEnlazadaCalles() {
 		this->head = nullptr;
 		this->size = 0;
 	}
-	~ListaEnlazada() {
-		Nodo<T>* aux = this->head;
-		Nodo<T>* aux2;
+	~ListaEnlazadaCalles() {
+		NodoCalle<T>* aux = this->head;
+		NodoCalle<T>* aux2;
 		while (aux != nullptr) {
 			aux2 = aux->siguiente;
 			delete aux;
@@ -51,11 +51,11 @@ public:
 	bool estaVacio(void) {
 		return this->size == 0;
 	}
-	void addLast(T valor) {
-		Nodo<T>* nuevo = new Nodo<T>(valor);
+	void addLast(Calle<T> valor) {
+		NodoCalle<T>* nuevo = new NodoCalle<T>(valor);
 		if (estaVacio()) this->head = nuevo;
 		else {
-			Nodo<T>* ultimoNodo = nodoEn(this->size - 1);
+			NodoCalle<T>* ultimoNodo = nodoEn(this->size - 1);
 			ultimoNodo->siguiente = nuevo;
 		}
 		this->size++;
@@ -63,10 +63,10 @@ public:
 	void imprimirElementos(void) {
 		if (estaVacio()) std::cout << "No hay elementos";
 		else {
-			Nodo<T>* actual = this->head;
+			NodoCalle<T>* actual = this->head;
 			for (int i = 0; i < this->size; i++) {
 				actual->valor.imprimir();
-				std::cout << " ";
+				std::cout << ", ";
 				actual = actual->siguiente;
 			}
 		}

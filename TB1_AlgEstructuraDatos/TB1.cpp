@@ -3,14 +3,21 @@
 #include "Intersecion.h"
 #include "Pasajero.h"
 #include "Conductor.h"
+#include <vector>
 
 int main() {
 
     srand(time(NULL));
     Grafo<int>* mapaCiudad = new Grafo<int>();
+    vector<Interseccion<int>*> ints;
     for (int i = 0; i < 3; i++) {
-        mapaCiudad->addInterseccion(to_string(97 + rand() % 26), rand() % 100, rand() % 100);
+        Interseccion<int>* nuevo = new Interseccion<int>(to_string(97 + rand() % 26), rand() % 100, rand() % 100);
+        mapaCiudad->addInterseccion(nuevo);
+        ints.push_back(nuevo);
     }
+
+    mapaCiudad->addCalle(ints[0], ints[1]);
+    mapaCiudad->addCalle(ints[1], ints[2]);
 
     mapaCiudad->imprimirRelaciones();
 

@@ -20,7 +20,7 @@ public:
         return this->id;
     }
     T getX() {
-        return this->x:
+        return this->x;
     }
     T getY() {
         return this->y;
