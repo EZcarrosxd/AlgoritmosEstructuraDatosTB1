@@ -10,10 +10,18 @@ int main() {
     srand(time(NULL));
     Grafo<int>* mapaCiudad = new Grafo<int>();
     vector<Interseccion<int>*> ints;
-    for (int i = 0; i < 3; i++) {
+    // Se agregan intersecciones aleatorias
+    for (int i = 0; i < 5; i++) {
         Interseccion<int>* nuevo = new Interseccion<int>(to_string(97 + rand() % 26), rand() % 100, rand() % 100);
         mapaCiudad->addInterseccion(nuevo);
         ints.push_back(nuevo);
+    }
+    // Se agregan calles aleatorias
+    for (int i = 0; i < 3; i++) {
+        int randInd1 = rand() % ints.size();
+        int randInd2 = rand() % ints.size();
+        if (randInd1 != randInd2) 
+            mapaCiudad->addCalle(ints[randInd1], ints[randInd2]);
     }
 
     mapaCiudad->addCalle(ints[0], ints[1]);

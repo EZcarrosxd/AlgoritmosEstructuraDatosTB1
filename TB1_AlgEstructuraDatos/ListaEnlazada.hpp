@@ -66,7 +66,7 @@ public:
 			NodoCalle<T>* actual = this->head;
 			for (int i = 0; i < this->size; i++) {
 				actual->valor.imprimir();
-				std::cout << ", ";
+				std::cout << endl;
 				actual = actual->siguiente;
 			}
 		}

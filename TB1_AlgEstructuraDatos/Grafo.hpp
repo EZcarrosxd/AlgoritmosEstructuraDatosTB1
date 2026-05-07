@@ -32,7 +32,7 @@ public:
 	void imprimirRelaciones(void) {
 		for (auto elemento : this->mapaGrafo) {
 			elemento.first->imprimir();
-			cout << " : ";
+			cout << ": " << endl;
 			elemento.second->imprimirElementos();
 			cout << endl;
 		}
