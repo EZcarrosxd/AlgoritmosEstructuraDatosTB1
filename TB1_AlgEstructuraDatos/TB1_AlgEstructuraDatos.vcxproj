@@ -120,6 +120,7 @@
     <ClInclude Include="Conductor.h" />
     <ClInclude Include="Grafo.hpp" />
     <ClInclude Include="Intersecion.h" />
+    <ClInclude Include="Nodo.hpp" />
     <ClInclude Include="Pasajero.h" />
     <ClInclude Include="SolicitudViaje .h" />
     <ClInclude Include="Vehiculo.h" />
