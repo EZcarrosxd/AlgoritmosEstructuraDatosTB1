@@ -114,10 +114,16 @@
     <ClCompile Include="TB1.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Bloque de Gestión, Historial y Soporte.h" />
+    <ClInclude Include="Bloque financiero.h" />
+    <ClInclude Include="Calle.h" />
     <ClInclude Include="Conductor.h" />
     <ClInclude Include="Grafo.hpp" />
     <ClInclude Include="Intersecion.h" />
     <ClInclude Include="Pasajero.h" />
+    <ClInclude Include="SolicitudViaje .h" />
+    <ClInclude Include="Vehiculo.h" />
+    <ClInclude Include="Viaje.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
