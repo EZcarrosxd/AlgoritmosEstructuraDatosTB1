@@ -61,7 +61,7 @@ public:
 		this->size++;
 	}
 	void imprimirElementos(void) {
-		if (estaVacio()) std::cout << "No hay elementos";
+		if (estaVacio()) std::cout << "No hay calles que conecten esta interseccion" << endl;
 		else {
 			NodoCalle<T>* actual = this->head;
 			for (int i = 0; i < this->size; i++) {

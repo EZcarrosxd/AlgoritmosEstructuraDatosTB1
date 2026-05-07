@@ -1,29 +1,23 @@
 #pragma once
 #include <string>
 
+template <typename T>
 class Pasajero {
 private:
     std::string nombre;
-    double x;
-    double y;
-    std::string idInterseccionActual;
+    Interseccion<T>* interseccion;
 
 public:
-    Pasajero(std::string nombrePasajero, double posX, double posY, std::string idInterseccion) {
-        nombre = nombrePasajero;
-        x = posX;
-        y = posY;
-        idInterseccionActual = idInterseccion;
+    Pasajero(std::string nombrePasajero, Interseccion<T>* inter) {
+        this->nombre = nombrePasajero;
+        this->interseccion = inter;
     }
-
+    ~Pasajero() {
+    }
     std::string getNombre() { return nombre; }
-    double getX() { return x; }
-    double getY() { return y; }
-    std::string getIdInterseccionActual() { return idInterseccionActual; }
+    Interseccion<T>* getInterseccion() { return this->interseccion; }
 
-    void actualizarPosicion(double nuevaX, double nuevaY, std::string nuevaInterseccion) {
-        x = nuevaX;
-        y = nuevaY;
-        idInterseccionActual = nuevaInterseccion;
+    void actualizarPosicion(Interseccion<T>* nuevaInterseccion) {
+        this->interseccion = nuevaInterseccion;
     }
 };

@@ -1,30 +1,26 @@
 #pragma once
 #include <string>
+#include "Intersecion.h"
 
 template <typename T>
 class Conductor {
 private:
     std::string nombre;
-    T x;
-    T y;
-    std::string idInterseccionActual;
+    Interseccion<T>* interseccion;
 
 public:
-    Conductor(std::string nombreConductor, double posX, double posY, std::string idInterseccion) {
+    Conductor(std::string nombreConductor, Interseccion<T>* inter) {
         this->nombre = nombreConductor;
-        this->x = posX;
-        this->y = posY;
-        this->idInterseccionActual = idInterseccion;
+        this->interseccion = inter;
+    }
+    ~Conductor() {
+    }
+    std::string getNombre() { return this->nombre; }
+    Interseccion<T>* getInterseccion() {
+        return this->interseccion;
     }
 
-    std::string getNombre() { return nombre; }
-    T getX() { return x; }
-    T getY() { return  y; }
-    std::string getIdInterseccionActual() { return idInterseccionActual; }
-
-    void actualizarPosicion(double nuevaX, double nuevaY, std::string nuevaInterseccion) {
-        x = nuevaX;
-        y = nuevaY;
-        idInterseccionActual = nuevaInterseccion;
+    void actualizarPosicion(Interseccion<T>* nuevaInterseccion) {
+        this->interseccion = nuevaInterseccion;
     }
 };

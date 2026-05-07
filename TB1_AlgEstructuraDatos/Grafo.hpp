@@ -22,7 +22,7 @@ public:
 		this->mapaGrafo[nuevo] = new ListaEnlazadaCalles<T>();
 	}
 	void addCalle(Interseccion<T>* vertice1, Interseccion<T>* vertice2) {
-		string id = to_string(97 + rand() % 26);
+		string id = to_string(1 + rand() % 201);
 		T distancia = sqrt(pow((vertice1->getX() - vertice2->getX()), 2) - pow((vertice1->getY() - vertice2->getY()), 2));
 		T trafico = rand() % 101;
 		Calle<T> calle(id, vertice1->getId(), vertice2->getId(), distancia, trafico);
