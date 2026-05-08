@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <functional>
 
 template <typename T>
 class Nodo {
@@ -7,7 +8,7 @@ public:
     T elemento;
     Nodo<T>* siguiente;
     Nodo<T>* anterior;
-    Nodo(T v) this->elemento(v), this->siguiente(nullptr), this->anterior(nullptr) {}
+    Nodo(T v) : elemento(v), siguiente(nullptr), anterior(nullptr) {}
 };
 
 template <typename T>
@@ -18,7 +19,7 @@ private:
     int cantidad;
 
 public:
-    ListaDoble() : this->inicio(nullptr), this->fin(nullptr), this->cantidad(0) {}
+    ListaDoble() : inicio(nullptr), fin(nullptr), cantidad(0) {}
 
     ~ListaDoble() {
         while (this->inicio != nullptr) {

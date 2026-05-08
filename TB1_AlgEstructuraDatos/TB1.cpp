@@ -1,49 +1,75 @@
 #include <iostream>
+#include <vector>
 #include "Grafo.hpp"
-#include "Intersecion.h"
+#include "ListaDoble.hpp"
+#include "Cola.h"
+#include "Pila.h"
 #include "Pasajero.h"
 #include "Conductor.h"
-#include <vector>
+#include "SolicitudViaje .h"
+
+using namespace std;
 
 int main() {
-
     srand(time(NULL));
+
     Grafo<int>* mapaCiudad = new Grafo<int>();
     vector<Interseccion<int>*> ints;
-    // Se agregan intersecciones aleatorias
+
     for (int i = 0; i < 6; i++) {
-        Interseccion<int>* nuevo = new Interseccion<int>(to_string(1 + rand() % 201), rand() % 100, rand() % 100);
-        mapaCiudad->addInterseccion(nuevo);
+        Interseccion<int>* nuevo = new Interseccion<int>(to_string(i + 1), rand() % 100, rand() % 100);
+        mapaCiudad->addInterseccion(nuevo); 
         ints.push_back(nuevo);
     }
-    // Se agregan calles aleatorias
+
     for (int i = 0; i < 10; i++) {
-        int randInd1 = rand() % ints.size();
-        int randInd2 = rand() % ints.size();
-        if (randInd1 != randInd2) 
-            mapaCiudad->addCalle(ints[randInd1], ints[randInd2]);
+        int r1 = rand() % ints.size();
+        int r2 = rand() % ints.size();
+        if (r1 != r2)
+            mapaCiudad->addCalle(ints[r1], ints[r2]);
     }
 
-    mapaCiudad->imprimirRelaciones();
+    ListaDoble<Pasajero<int>*> registroPasajeros;
+    ListaDoble<Conductor<int>*> registroConductores;
+    Cola<SolicitudViaje> filaSolicitudes;
+    Pila<string> historialAcciones;
 
     Conductor<int>* conductor1 = new Conductor<int>("Carlos", ints[4]);
     Pasajero<int>* pasajero1 = new Pasajero<int>("Adrian", ints[0]);
 
-    cout << "El conductor " << conductor1->getNombre()
-        << " se encuentra en ";
-    conductor1->getInterseccion()->imprimir();
-    cout << std::endl;
+    registroConductores.insertarFinal(conductor1); 
+    registroPasajeros.insertarFinal(pasajero1);
 
-    std::cout << "El pasajero " << pasajero1->getNombre()
-        << " solicita viaje desde  ";
-    pasajero1->getInterseccion()->imprimir();
-    cout << std::endl;
+    historialAcciones.apilar("Sistema iniciado: Entidades registradas.");
+ 
+    cout << "--- PLATAFORMA DE TRANSPORTE ---" << endl;
+    mapaCiudad->imprimirRelaciones();
+
+    SolicitudViaje nuevaSolicitud;
+    nuevaSolicitud.idSolicitud = "SV-001";
+    nuevaSolicitud.idPasajero = pasajero1->getNombre();
+    nuevaSolicitud.idInterseccionOrigen = pasajero1->getInterseccion()->getId();
+    nuevaSolicitud.idInterseccionDestino = ints[5]->getId();
+
+    filaSolicitudes.encolar(nuevaSolicitud);
+    historialAcciones.apilar("Nueva solicitud de: " + pasajero1->getNombre());
+
+    cout << "\nHistorial de acciones :" << endl;
+    historialAcciones.recorrerHistorial([](string log) {
+        cout << "[LOG]: " << log << endl;
+        });
+
+    cout << "\nEstado de la fila de solicitudes:" << endl;
+    filaSolicitudes.filtrarSolicitudes(
+        [](SolicitudViaje s) { return true; },
+        [](SolicitudViaje s) { cout << "Solicitud de " << s.idPasajero << " pendiente." << endl; }
+    );
 
     delete mapaCiudad;
+
     delete conductor1;
     delete pasajero1;
 
-    system("pause");
-
+	system("pause");
     return 0;
 }
