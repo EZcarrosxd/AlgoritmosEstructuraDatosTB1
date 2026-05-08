@@ -10,22 +10,22 @@
 #include <conio.h>
 using namespace std;
 
-#define Negro              0
-#define Azul               1
-#define Verde              2
-#define Aguamarina         3
-#define Rojo               4
-#define Purpura            5
-#define Amarillo           6
-#define Blanco             7
-#define Gris               8
-#define Azul_claro         9
-#define Verde_claro        10
-#define Aguamarina_claro   11
-#define Rojo_claro         12
-#define Purpura_claro      13
-#define Amarillo_claro     14
-#define Blanco_brillante   15
+#define Negro 0
+#define Azul 1
+#define Verde 2
+#define Aguamarina 3
+#define Rojo 4
+#define Purpura 5
+#define Amarillo 6
+#define Blanco 7
+#define Gris 8
+#define Azul_claro 9
+#define Verde_claro 10
+#define Aguamarina_claro 11
+#define Rojo_claro 12
+#define Purpura_claro 13
+#define Amarillo_claro 14
+#define Blanco_brillante 15
 
 HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 auto cambiarColor = [=](int color) {
@@ -44,6 +44,8 @@ int main() {
     int opcion = 0;
     int inter, calles;
     string nombre, id1, id2;
+    SolicitudViaje nuevaSolicitud;
+    Pasajero<int>* pasajero;
 
     auto imprimirMenu = []() {
         cambiarColor(Blanco);
@@ -84,7 +86,7 @@ int main() {
             mapaCiudad->generarMapa(inter, calles);
             break;
         case 2:
-            cout << "--- PLATAFORMA DE TRANSPORTE ---" << endl;
+            cout << "--- MAPA DE INTERSECCIONES Y CALLES ---" << endl;
             mapaCiudad->imprimirRelaciones();
             break;
         case 3:
@@ -96,27 +98,28 @@ int main() {
                 cout << "Error. No existe una interseccion con esa ID." << endl;
                 break;
             }
-            else {
-                Pasajero<int>* pasajero = new Pasajero<int>(nombre, mapaCiudad->buscarInterseccion(id1));
-                registroPasajeros.insertarFinal(pasajero);
-                cout << "Pasajero registrado exitosamente." << endl;
-            }
             cout << "Ingrese el ID de la interseccion de destino: ";
             cin >> id2;
             if (mapaCiudad->buscarInterseccion(id2) == nullptr) {
                 cout << "Error. No existe una interseccion con esa ID." << endl;
                 break;
             }
-            else {
-                historialAcciones.apilar("Sistema iniciado: Entidades registradas.");
-                SolicitudViaje nuevaSolicitud;
-                nuevaSolicitud.idSolicitud = "SV-001";
-                nuevaSolicitud.idPasajero = nombre;
-                nuevaSolicitud.idInterseccionOrigen = id1;
-                nuevaSolicitud.idInterseccionDestino = id2;
-                filaSolicitudes.encolar(nuevaSolicitud);
-                historialAcciones.apilar("Nueva solicitud de: " + nombre);
-            }
+            pasajero = new Pasajero<int>(nombre, mapaCiudad->buscarInterseccion(id1));
+            registroPasajeros.insertarFinal(pasajero);
+            cout << "Pasajero registrado exitosamente." << endl;
+            historialAcciones.apilar("Sistema iniciado: Entidades registradas.");
+
+            nuevaSolicitud.idSolicitud = "SV-001";
+            nuevaSolicitud.idPasajero = nombre;
+            nuevaSolicitud.idInterseccionOrigen = id1;
+            nuevaSolicitud.idInterseccionDestino = id2;
+            filaSolicitudes.encolar(nuevaSolicitud);
+            historialAcciones.apilar("Nueva solicitud de: " + nombre);
+
+            mapaCiudad->imprimirRutas(id1, id2);
+            cambiarColor(Verde);
+            mapaCiudad->rutaOptima(id1, id2);
+            cambiarColor(Blanco);
             break;
         case 4:
             cout << "\nEstado de la fila de solicitudes:" << endl;
@@ -126,6 +129,7 @@ int main() {
             );
             break;
         case 5:
+            mapaCiudad->rutasOrdenadasPorDistancia(id1, id2);
             break;
         case 6:
             cout << "\nHistorial de acciones :" << endl;

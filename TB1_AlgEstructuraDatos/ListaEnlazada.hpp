@@ -48,6 +48,9 @@ public:
 			aux = aux2;
 		}
 	}
+	NodoCalle<T>* getHead(void) {
+		return this->head;
+	}
 	bool estaVacio(void) {
 		return this->size == 0;
 	}
