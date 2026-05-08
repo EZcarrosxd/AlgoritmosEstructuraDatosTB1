@@ -4,6 +4,7 @@
 #include "ListaEnlazada.hpp"
 #include "Intersecion.h"
 #include <cmath>
+#include <vector>
 
 template <typename T>
 class Grafo {
@@ -36,5 +37,30 @@ public:
 			elemento.second->imprimirElementos();
 			cout << endl;
 		}
+	}
+	void generarMapa(int intersecciones, int calles) {
+		this->mapaGrafo.clear();
+		vector<Interseccion<T>*> ints;
+		for (int i = 0; i < intersecciones; i++) {
+			Interseccion<int>* nuevo = new Interseccion<int>(to_string(i + 1), rand() % 100, rand() % 100);
+			addInterseccion(nuevo);
+			ints.push_back(nuevo);
+		}
+		for (int i = 0; i < calles; i++) {
+			int r1, r2;
+			r1 = rand() % ints.size();
+			do {
+				r2 = rand() % ints.size();
+			} while (r1 == r2);
+			addCalle(ints[r1], ints[r2]);
+		}
+	}
+	Interseccion<T>* buscarInterseccion(string id) {
+		for (auto elemento : this->mapaGrafo) {
+			if (elemento.first->getId() == id) {
+				return elemento.first;
+			}
+		}
+		return nullptr;
 	}
 };
