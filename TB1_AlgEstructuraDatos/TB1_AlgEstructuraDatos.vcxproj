@@ -119,6 +119,7 @@
     <ClInclude Include="Calle.h" />
     <ClInclude Include="Cola.h" />
     <ClInclude Include="Conductor.h" />
+    <ClInclude Include="GestorArchivos.hpp" />
     <ClInclude Include="Grafo.hpp" />
     <ClInclude Include="Intersecion.h" />
     <ClInclude Include="ListaDoble.hpp" />

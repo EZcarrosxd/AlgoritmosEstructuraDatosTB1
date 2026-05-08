@@ -6,6 +6,7 @@
 #include "Pasajero.h"
 #include "Conductor.h"
 #include "SolicitudViaje .h"
+#include "GestorArchivos.hpp"
 #include <Windows.h>
 #include <conio.h>
 using namespace std;
@@ -67,6 +68,8 @@ int main() {
         cout << "[4]: Mostrar estado de viajes" << endl;
         cout << "[5]: Ordenar rutas por distancia" << endl;
         cout << "[6]: Mostrar historial de acciones" << endl;
+        cout << "[7]: Respaldar infraestructura vial en disco" << endl;
+        cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
         cout << "[0]: Salir" << endl;
         cambiarColor(Rojo_claro);
         cout << "Ingrese una opcion: ";
@@ -136,6 +139,15 @@ int main() {
             historialAcciones.recorrerHistorial([](string log) {
                 cout << "[LOG]: " << log << endl;
                 });
+            break;
+        case 7:
+            GestorArchivos<int>::guardarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+            cout << "Datos guardados en el disco." << endl;
+            break;
+
+        case 8:
+            GestorArchivos<int>::cargarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+            cout << "Datos cargados exitosamente." << endl;
             break;
         case 0:
             cout << "Saliendo..." << endl;
