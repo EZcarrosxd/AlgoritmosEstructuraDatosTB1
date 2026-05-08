@@ -34,7 +34,7 @@ public:
         return this->idInterseccionOrigen;
     }
     string getIdInterseccionDestino(void) {
-        return this->idInterseccionDestino
+        return this->idInterseccionDestino;
     }
     T getDistanciaMetros(void) {
         return this->distanciaMetros;
