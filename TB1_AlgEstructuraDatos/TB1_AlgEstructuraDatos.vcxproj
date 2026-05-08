@@ -124,6 +124,7 @@
     <ClInclude Include="ListaDoble.hpp" />
     <ClInclude Include="ListaEnlazada.hpp" />
     <ClInclude Include="Pasajero.h" />
+    <ClInclude Include="Pila.h" />
     <ClInclude Include="SolicitudViaje .h" />
     <ClInclude Include="Vehiculo.h" />
     <ClInclude Include="Viaje.h" />
