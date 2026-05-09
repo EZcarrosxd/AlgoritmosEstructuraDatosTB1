@@ -80,6 +80,21 @@ public:
         mostrarRecursivo(actual->siguiente);
     }
 
+    void eliminarFinal() {
+        if (!this->estaVacio()) {
+            Nodo<T>* temp = this->fin;
+            this->fin = this->fin->anterior;
+            if (this->fin != nullptr) {
+                this->fin->siguiente = nullptr;
+            }
+            else {
+                this->inicio = nullptr;
+            }
+            delete temp;
+            this->cantidad--;
+        }
+    }
+
     Nodo<T>* getInicio() { return inicio; }
     int getCantidad() { return cantidad; }
 };
