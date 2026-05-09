@@ -142,12 +142,18 @@ int main() {
             break;
         case 7:
             GestorArchivos<int>::guardarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
-            cout << "Datos guardados en el disco." << endl;
+            GestorArchivos<int>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
+            GestorArchivos<int>::guardarConductores(registroConductores, "conductores.txt");
+            cout << "Copia de seguridad del sistema realizada exitosamente." << endl;
+            historialAcciones.apilar("Exportacion completa: Mapa, Pasajeros y Conductores.");
             break;
 
         case 8:
             GestorArchivos<int>::cargarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
-            cout << "Datos cargados exitosamente." << endl;
+            GestorArchivos<int>::cargarPasajeros(registroPasajeros, mapaCiudad, "pasajeros.txt");
+            GestorArchivos<int>::cargarConductores(registroConductores, mapaCiudad, "conductores.txt");
+            cout << "Restauracion del sistema completada." << endl;
+            historialAcciones.apilar("Importacion completa de datos desde disco.");
             break;
         case 0:
             cout << "Saliendo..." << endl;

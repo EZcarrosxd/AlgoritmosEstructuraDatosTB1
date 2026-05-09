@@ -215,4 +215,22 @@ public:
 
         cout << "Total de rutas encontradas: " << todasLasRutas.size() << endl;
     }
+
+    map<Interseccion<T>*, ListaEnlazadaCalles<T>*>& getMapaGrafo() {
+        return this->mapaGrafo;
+    }
+
+    void limpiarMapa() {
+        for (auto elemento : this->mapaGrafo) {
+            delete elemento.first;  
+            delete elemento.second;
+        }
+        this->mapaGrafo.clear();
+    }
+
+    void addCalleExistente(string id, Interseccion<T>* v1, Interseccion<T>* v2, T distancia) {
+        Calle<T> calle(id, v1->getId(), v2->getId(), distancia);
+        this->mapaGrafo[v1]->addLast(calle);
+        this->mapaGrafo[v2]->addLast(calle);
+    }
 };

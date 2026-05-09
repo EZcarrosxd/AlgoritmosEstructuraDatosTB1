@@ -1,35 +1,35 @@
 #pragma once
 #include <string>
 
-class Tarifa {
+class EstructuraCostos {
 public:
-    std::string idTarifa;
+    std::string idConfiguracion;
     double montoBase;
     double costoPorKilometro;
     double factorMultiplicadorDinamico;
+
+    std::string codigoCupon;
+    double porcentajeDescuento;
+    double montoMaximoDescuento;
+    std::string fechaExpiracionCupon;
+
+    EstructuraCostos() : montoBase(0), costoPorKilometro(0), factorMultiplicadorDinamico(1.0),
+        porcentajeDescuento(0), montoMaximoDescuento(0) {
+    }
 };
 
-class Factura {
+class ComprobantePago {
 public:
     std::string idFactura;
     std::string idViaje;
     double montoTotal;
     std::string fechaEmision;
     double impuestoAplicado;
-};
 
-class MetodoPago {
-public:
     std::string idMetodo;
-    std::string tipo; // Tarjeta_Credito, "Efectivo",  o Billetera_Digital
+    std::string tipoMetodo;
     std::string proveedor;
     bool estadoVerificacion;
-};
 
-class CuponDescuento {
-public:
-    std::string codigoCupon;
-    double porcentajeDescuento;
-    double montoMaximoDescuento;
-    std::string fechaExpiracion;
+    ComprobantePago() : montoTotal(0), impuestoAplicado(0), estadoVerificacion(false) {}
 };

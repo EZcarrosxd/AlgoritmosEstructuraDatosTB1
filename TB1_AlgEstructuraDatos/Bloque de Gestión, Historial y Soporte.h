@@ -25,7 +25,7 @@ public:
     std::string idReporte;
     std::string idViaje;
     std::string descripcion;
-    std::string gravedad; // pueden ser "Alta", "Media", "Baja" (POR AHORA SON IDEAS, SI NO LES PARECE PUEDEN CAMBIARLO)
+    std::string gravedad; 
     bool estadoResolucion;
 };
 
