@@ -4,6 +4,7 @@
 #include "ListaEnlazada.hpp"
 #include "Intersecion.h"
 #include <cmath>
+#include <functional>
 #include <vector>
 #include <limits>
 
@@ -11,14 +12,14 @@ template <typename T>
 class Grafo {
 private:
 	map<Interseccion<T>*, ListaEnlazadaCalles<T>*> mapaGrafo;
-    using Ruta = pair<T, vector<pair<Interseccion<T>*, Calle<T>>>>;
+    using Ruta = pair<T, LinkedList<pair<Interseccion<T>*, Calle<T>>>>;
     void dfsRecolectar(
         Interseccion<T>* actual,
         Interseccion<T>* destino,
         map<Interseccion<T>*, bool>& visitados,
-        vector<pair<Interseccion<T>*, Calle<T>>>& rutaActual,
+        LinkedList<pair<Interseccion<T>*, Calle<T>>>& rutaActual,
         T distanciaAcumulada,
-        vector<Ruta>& todasLasRutas
+        LinkedList<Ruta>& todasLasRutas
     ) {
         if (actual == destino) {
             todasLasRutas.push_back({ distanciaAcumulada, rutaActual });
@@ -49,7 +50,7 @@ private:
 
         visitados[actual] = false;
     }
-    void mergeSortRutas(vector<Ruta>& rutas, int izq, int der) {
+    void mergeSortRutas(LinkedList<Ruta>& rutas, int izq, int der) {
         if (izq >= der) return;
 
         int mid = izq + (der - izq) / 2;
@@ -57,7 +58,7 @@ private:
         mergeSortRutas(rutas, izq, mid);
         mergeSortRutas(rutas, mid + 1, der);
 
-        vector<Ruta> temp;
+        LinkedList<Ruta> temp;
         int i = izq, j = mid + 1;
 
         while (i <= mid && j <= der) {
@@ -75,7 +76,7 @@ private:
     void imprimirRuta(
         int numero,
         T distancia,
-        const vector<pair<Interseccion<T>*, Calle<T>>>& ruta
+        const LinkedList<pair<Interseccion<T>*, Calle<T>>>& ruta
     ) {
         cout << "--- Ruta #" << numero
             << " | Distancia total: " << distancia << " m ---" << endl;
@@ -88,7 +89,7 @@ private:
         }
         cout << endl << endl;
     }
-    bool recolectarRutas(string idOrigen, string idDestino, vector<Ruta>& todasLasRutas) {
+    bool recolectarRutas(string idOrigen, string idDestino, LinkedList<Ruta>& todasLasRutas) {
         Interseccion<T>* origen = buscarInterseccion(idOrigen);
         Interseccion<T>* destino = buscarInterseccion(idDestino);
 
@@ -109,7 +110,7 @@ private:
         for (auto& par : this->mapaGrafo)
             visitados[par.first] = false;
 
-        vector<pair<Interseccion<T>*, Calle<T>>> rutaActual;
+        LinkedList<pair<Interseccion<T>*, Calle<T>>> rutaActual;
         rutaActual.push_back({ origen, Calle<T>() });
 
         dfsRecolectar(origen, destino, visitados, rutaActual, T(0), todasLasRutas);
@@ -150,7 +151,7 @@ public:
 	}
 	void generarMapa(int intersecciones, int calles) {
 		this->mapaGrafo.clear();
-		vector<Interseccion<T>*> ints;
+		LinkedList<Interseccion<T>*> ints;
 		for (int i = 0; i < intersecciones; i++) {
 			Interseccion<int>* nuevo = new Interseccion<int>(to_string(i + 1), rand() % 100, rand() % 100);
 			addInterseccion(nuevo);
@@ -174,7 +175,7 @@ public:
 		return nullptr;
 	}
     void imprimirRutas(string idOrigen, string idDestino) {
-        vector<Ruta> todasLasRutas;
+        LinkedList<Ruta> todasLasRutas;
 
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 
@@ -186,7 +187,7 @@ public:
         cout << "Total de rutas encontradas: " << todasLasRutas.size() << endl;
     }
     void rutaOptima(string idOrigen, string idDestino) {
-        vector<Ruta> todasLasRutas;
+        LinkedList<Ruta> todasLasRutas;
 
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 
@@ -201,7 +202,7 @@ public:
     }
 
     void rutasOrdenadasPorDistancia(string idOrigen, string idDestino) {
-        vector<Ruta> todasLasRutas;
+        LinkedList<Ruta> todasLasRutas;
 
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 

@@ -185,7 +185,6 @@ int main() {
         }
         cout << "Presione cualquier tecla para continuar." << endl;
         _getch();
-        system("cls");
     } while (opcion != 0);
 
 
