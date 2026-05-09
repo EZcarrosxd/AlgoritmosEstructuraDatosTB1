@@ -77,6 +77,14 @@ int main() {
         return;
         };
 
+
+    GestorArchivos<int>::cargarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+
+    GestorArchivos<int>::cargarPasajeros(registroPasajeros, mapaCiudad, "pasajeros.txt");
+    GestorArchivos<int>::cargarConductores(registroConductores, mapaCiudad, "conductores.txt");
+
+    historialAcciones.apilar("Sistema inicializado: Datos cargados automaticamente.");
+
     do {
         imprimirMenu();
         cin >> opcion;
@@ -107,10 +115,14 @@ int main() {
                 cout << "Error. No existe una interseccion con esa ID." << endl;
                 break;
             }
+
             pasajero = new Pasajero<int>(nombre, mapaCiudad->buscarInterseccion(id1));
             registroPasajeros.insertarFinal(pasajero);
-            cout << "Pasajero registrado exitosamente." << endl;
-            historialAcciones.apilar("Sistema iniciado: Entidades registradas.");
+
+            GestorArchivos<int>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
+
+            cout << "Pasajero registrado exitosamente y datos respaldados." << endl;
+            historialAcciones.apilar("Sistema iniciado: Entidades registradas y guardadas.");
 
             nuevaSolicitud.idSolicitud = "SV-001";
             nuevaSolicitud.idPasajero = nombre;
@@ -156,7 +168,15 @@ int main() {
             historialAcciones.apilar("Importacion completa de datos desde disco.");
             break;
         case 0:
-            cout << "Saliendo..." << endl;
+            cambiarColor(Amarillo_claro);
+            cout << "Finalizando jornada... Guardando todos los cambios." << endl;
+
+            GestorArchivos<int>::guardarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+            GestorArchivos<int>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
+            GestorArchivos<int>::guardarConductores(registroConductores, "conductores.txt");
+
+            historialAcciones.apilar("Cierre de sistema: Todos los datos respaldados.");
+            cout << "Saliendo... ¡Nos vemos en el proximo partido!" << endl;
             break;
         default:
             cambiarColor(Rojo);
@@ -166,6 +186,8 @@ int main() {
         cout << "Presione cualquier tecla para continuar." << endl;
         _getch();
     } while (opcion != 0);
+
+
 
     delete mapaCiudad;
 
