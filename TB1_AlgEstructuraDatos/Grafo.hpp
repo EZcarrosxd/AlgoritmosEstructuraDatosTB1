@@ -20,14 +20,9 @@ private:
         Ruta() : distanciaTotal(0), camino(nullptr) {}
     };
 
-    void dfsRecolectar(
-        Interseccion<T>* actual,
-        Interseccion<T>* destino,
-        map<Interseccion<T>*, bool>& visitados,
-        ListaDoble<Paso>& rutaActual,
-        T distanciaAcumulada,
-        ListaDoble<Ruta>& todasLasRutas
-    ) {
+    void dfsRecolectar(Interseccion<T>* actual, Interseccion<T>* destino,
+        map<Interseccion<T>*, bool>& visitados, ListaDoble<Paso>& rutaActual,
+        T distanciaAcumulada, ListaDoble<Ruta>& todasLasRutas) {
         if (actual == destino) {
             Ruta nuevaRuta;
             nuevaRuta.distanciaTotal = distanciaAcumulada;
@@ -66,26 +61,26 @@ private:
             }
             nodo = nodo->siguiente;
         }
-
         visitados[actual] = false;
     }
-
-    
 
     void imprimirRuta(int numero, Ruta& ruta) {
         cout << "--- Ruta #" << numero
             << " | Distancia total: " << ruta.distanciaTotal << " m ---" << endl;
 
         Nodo<Paso>* actual = ruta.camino->getInicio();
+
+        auto imprimirCalle = [](string id, T dist, string id2) {
+            cout << " --[Calle " << id << ", dist: " << dist << " m]--> " << "[" << id2 << "]";
+            };
+
         if (actual != nullptr) {
             cout << "  [" << actual->elemento.first->getId() << "]";
             actual = actual->siguiente;
 
             while (actual != nullptr) {
                 Calle<T> c = actual->elemento.second;
-                cout << " --[Calle " << c.getId()
-                    << ", dist: " << c.getDistanciaMetros() << " m]--> "
-                    << "[" << actual->elemento.first->getId() << "]";
+                imprimirCalle(c.getId(), c.getDistanciaMetros(), actual->elemento.first->getId());
                 actual = actual->siguiente;
             }
         }
