@@ -97,69 +97,118 @@ public:
     void opciones(int opcion) {
         switch (opcion) {
         case 1:
+        {
             cout << "Ingrese el numero de intersecciones: ";
             cin >> inter;
             cout << "Ingrese el numero de calles: ";
             cin >> calles;
+
             mapaCiudad->generarMapa(inter, calles);
+
             registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
             registroPasajeros.limpiar();
             registroConductores.recorrer([](Conductor<T>* c) { delete c; });
             registroConductores.limpiar();
+
+
+            string nombres[] = { "Juan Perez", "Carlos Mendoza", "Luis Rodriguez", "Miguel Garcia", "Jorge Chavez" };
+            string modelos[] = { "Toyota Yaris", "Kia Rio", "Hyundai Accent", "Nissan Sentra", "Chevrolet Sail" };
+
+            for (int i = 0; i < 5; i++) {
+                string idInter = to_string((rand() % inter) + 1);
+                Interseccion<T>* punto = mapaCiudad->buscarInterseccion(idInter);
+
+                if (punto != nullptr) {
+                    Vehiculo* v = new Vehiculo("PLAT-" + nombres[i], modelos[i], "Gris", 2026, "Premium");
+                    Conductor<T>* cond = new Conductor<T>(nombres[i], punto, v);
+                    registroConductores.insertarFinal(cond);
+                }
+            }
+
+            cambiarColor(Verde_claro);
+            cout << "\n[SISTEMA]: Mapa generado" << endl;
+
+            GestorArchivos<T>::guardarConductores(registroConductores, "conductores.txt");
+
             viajeIniciado = false;
-
-            cout << "Mapa generado exitosamente!" << endl;
-            historialAcciones.apilar("Mapa generado con " + to_string(inter) +
-                " intersecciones y " + to_string(calles) + " calles.");
+            historialAcciones.apilar("Mapa y conductores generados y respaldados en disco.");
             break;
-
-
+        }
         case 2:
             cout << "--- MAPA DE INTERSECCIONES Y CALLES ---" << endl;
             mapaCiudad->imprimirRelaciones();
             break;
 
         case 3:
+        {
+            //********************************HECHO POR IA********************************
+            cout << "--- INICIAR NUEVO VIAJE ---" << endl;
             cout << "Ingrese su nombre: ";
             cin >> nombre;
-            cout << "Ingrese el ID de la interseccion donde se encuentra: ";
+
+            cout << "Ingrese el ID de la interseccion de origen: ";
             cin >> id1;
-            if (mapaCiudad->buscarInterseccion(id1) == nullptr) {
-                cout << "Error. No existe una interseccion con esa ID." << endl;
+            interOrigen = mapaCiudad->buscarInterseccion(id1);
+            if (interOrigen == nullptr) {
+                cambiarColor(Rojo);
+                cout << "Error: La interseccion de origen no existe." << endl;
                 break;
             }
+
             cout << "Ingrese el ID de la interseccion de destino: ";
             cin >> id2;
             if (mapaCiudad->buscarInterseccion(id2) == nullptr) {
-                cout << "Error. No existe una interseccion con esa ID." << endl;
+                cambiarColor(Rojo);
+                cout << "Error: La interseccion de destino no existe." << endl;
                 break;
             }
 
-            interOrigen = mapaCiudad->buscarInterseccion(id1);
-
-            registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
-            registroPasajeros.limpiar();
-
+            // 1. Registro del pasajero en el sistema
             pasajero = new Pasajero<T>(nombre, interOrigen);
             registroPasajeros.insertarFinal(pasajero);
-
             GestorArchivos<T>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
 
-            cout << "Pasajero registrado exitosamente y datos respaldados." << endl;
-            historialAcciones.apilar("Nuevo viaje solicitado por: " + nombre);
-
+            // 2. Creacion de la solicitud y entrada a la COLA
             nuevaSolicitud.idSolicitud = "SV-" + to_string(filaSolicitudes.getTamanio() + 1);
             nuevaSolicitud.idPasajero = nombre;
             nuevaSolicitud.idInterseccionOrigen = id1;
             nuevaSolicitud.idInterseccionDestino = id2;
             filaSolicitudes.encolar(nuevaSolicitud);
 
-            mapaCiudad->imprimirRutas(id1, id2);
-            cambiarColor(Verde);
-            mapaCiudad->rutaOptima(id1, id2);
-            cambiarColor(Blanco);
+            // 3. Intento de ASIGNACIÓN de conductor
+            Conductor<T>* asignado = buscarConductorCercano(interOrigen);
+
+            if (asignado != nullptr) {
+                //Conductor encontrado
+                cambiarColor(Verde_claro);
+                cout << "\n[SISTEMA]: Conductor encontrado!" << endl;
+                cout << "Asignado: " << asignado->getNombre() << " en camino." << endl;
+
+                // Actualizamos estados
+                asignado->setDisponibilidad(false);
+                asignado->setPasajero(pasajero);
+                filaSolicitudes.desencolar(); // Sale de la cola de espera
+
+                // Mostramos las rutas al usuario
+                cambiarColor(Blanco);
+                mapaCiudad->imprimirRutas(id1, id2);
+                cambiarColor(Verde);
+                mapaCiudad->rutaOptima(id1, id2);
+
+                historialAcciones.apilar("Viaje iniciado: " + nombre + " asignado a " + asignado->getNombre());
+            }
+            else {
+                // ESPERA: No hay conductores libres
+                cambiarColor(Amarillo);
+                cout << "\n[SISTEMA]: No hay conductores disponibles en este momento." << endl;
+                cout << "Tu solicitud ha sido guardada en la fila de espera." << endl;
+
+                historialAcciones.apilar("Solicitud en cola de espera: " + nombre);
+            }
+
             viajeIniciado = true;
             break;
+        }
 
         case 4:
             cout << "\nEstado de la fila de solicitudes:" << endl;
@@ -223,5 +272,27 @@ public:
         cout << "Presione cualquier tecla para continuar." << endl;
         _getch();
         system("cls");
+    }
+
+    //***********************HECHO POR IA***********************************//
+    Conductor<T>* buscarConductorCercano(Interseccion<T>* origen) {
+        Conductor<T>* mejorOpcion = nullptr;
+        T distanciaMinima = -1;
+
+        // Usamos una lambda para recorrer la ListaDoble [cite: 72]
+        registroConductores.recorrer([&](Conductor<T>* c) {
+            if (c->estaDisponible()) {
+                // Calculamos la distancia euclidiana "al primer toque"
+                T dx = c->getInterseccion()->getX() - origen->getX();
+                T dy = c->getInterseccion()->getY() - origen->getY();
+                T dist = sqrt(pow(dx, 2) + pow(dy, 2));
+
+                if (distanciaMinima == -1 || dist < distanciaMinima) {
+                    distanciaMinima = dist;
+                    mejorOpcion = c;
+                }
+            }
+            });
+        return mejorOpcion;
     }
 };
