@@ -19,6 +19,22 @@ private:
     int cantidad;
 
 public:
+
+    class Iterador {
+        Nodo<T>* actual;
+    public:
+        Iterador(Nodo<T>* nodo) : actual(nodo) {}
+        bool operator!=(const Iterador& otro) const { return actual != otro.actual; }
+        T operator*() { return actual->elemento; }
+        Iterador& operator++() {
+            if (actual) actual = actual->siguiente;
+            return *this;
+        }
+    };
+
+    Iterador begin() { return Iterador(inicio); }
+    Iterador end() { return Iterador(nullptr); }
+
     ListaDoble() : inicio(nullptr), fin(nullptr), cantidad(0) {}
 
     ~ListaDoble() {
@@ -26,6 +42,8 @@ public:
             eliminarInicio();
         }
     }
+
+
 
     bool estaVacio(void) { return this->cantidad == 0; }
 
@@ -80,6 +98,17 @@ public:
         mostrarRecursivo(actual->siguiente);
     }
 
+    T obtenerElementoEn(int pos) {
+        Nodo<T>* aux = inicio;
+        int i = 0;
+        while (aux != nullptr && i < pos) {
+            aux = aux->siguiente;
+            i++;
+        }
+        if (aux == nullptr) throw std::out_of_range("Indice fuera de rango");
+        return aux->elemento;
+    }
+
     void eliminarFinal() {
         if (!this->estaVacio()) {
             Nodo<T>* temp = this->fin;
@@ -95,6 +124,64 @@ public:
         }
     }
 
+    void ordenar(std::function<bool(T, T)> comparador) {
+        if (this->cantidad <= 1) return;
+        this->inicio = mergeSortRec(this->inicio, comparador);
+
+        Nodo<T>* aux = this->inicio;
+        this->inicio->anterior = nullptr;
+        while (aux->siguiente != nullptr) {
+            aux->siguiente->anterior = aux;
+            aux = aux->siguiente;
+        }
+        this->fin = aux;
+    }
+
     Nodo<T>* getInicio() { return inicio; }
     int getCantidad() { return cantidad; }
+
+private:
+    // *******************HECHO CON IA****************************
+    Nodo<T>* mergeSortRec(Nodo<T>* head, std::function<bool(T, T)> comp) {
+        if (!head || !head->siguiente) return head;
+
+        // 1. Dividir la lista en dos mitades (Estrategia Slow/Fast)
+        Nodo<T>* middle = obtenerMitad(head);
+        Nodo<T>* nextToMiddle = middle->siguiente;
+        middle->siguiente = nullptr;
+
+        // 2. Ordenar cada mitad recursivamente
+        Nodo<T>* left = mergeSortRec(head, comp);
+        Nodo<T>* right = mergeSortRec(nextToMiddle, comp);
+
+        // 3. Mezclar las mitades ordenadas
+        return mezclar(left, right, comp);
+    }
+
+    Nodo<T>* obtenerMitad(Nodo<T>* head) {
+        Nodo<T>* slow = head;
+        Nodo<T>* fast = head->siguiente;
+        while (fast != nullptr && fast->siguiente != nullptr) {
+            slow = slow->siguiente;
+            fast = fast->siguiente->siguiente;
+        }
+        return slow;
+    }
+
+    Nodo<T>* mezclar(Nodo<T>* a, Nodo<T>* b, std::function<bool(T, T)> comp) {
+        if (!a) return b;
+        if (!b) return a;
+
+        Nodo<T>* result = nullptr;
+        if (comp(a->elemento, b->elemento)) {
+            result = a;
+            result->siguiente = mezclar(a->siguiente, b, comp);
+        }
+        else {
+            result = b;
+            result->siguiente = mezclar(a, b->siguiente, comp);
+        }
+        return result;
+    }
+
 };

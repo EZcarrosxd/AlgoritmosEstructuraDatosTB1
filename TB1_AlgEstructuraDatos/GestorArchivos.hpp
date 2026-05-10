@@ -106,12 +106,11 @@ public:
 
     static void guardarConductores(ListaDoble<Conductor<T>*>& lista, std::string nombreArchivo) {
         std::ofstream archivo(nombreArchivo);
+
         if (archivo.is_open()) {
-            Nodo<Conductor<T>*>* actual = lista.getInicio();
-            while (actual != nullptr) {
-                Conductor<T>* c = actual->elemento;
-                archivo << c->getNombre() << " " << c->getInterseccion()->getId() << std::endl;
-                actual = actual->siguiente;
+            for (auto pConductor : lista) {
+                archivo << pConductor->getNombre() << " "
+                    << pConductor->getInterseccion()->getId() << std::endl;
             }
             archivo.close();
         }

@@ -70,31 +70,7 @@ private:
         visitados[actual] = false;
     }
 
-    void mergeSortRutas(Ruta* rutas, int izq, int der) {
-        if (izq >= der) return;
-
-        int mid = izq + (der - izq) / 2;
-
-        mergeSortRutas(rutas, izq, mid);
-        mergeSortRutas(rutas, mid + 1, der);
-
-        Ruta* temp = new Ruta[der - izq + 1];
-        int i = izq, j = mid + 1, k = 0;
-
-        while (i <= mid && j <= der) {
-            if (rutas[i].distanciaTotal <= rutas[j].distanciaTotal)
-                temp[k++] = rutas[i++];
-            else
-                temp[k++] = rutas[j++];
-        }
-        while (i <= mid) temp[k++] = rutas[i++];
-        while (j <= der)  temp[k++] = rutas[j++];
-
-        for (int p = 0; p < k; p++)
-            rutas[izq + p] = temp[p];
-
-        delete[] temp;
-    }
+    
 
     void imprimirRuta(int numero, Ruta& ruta) {
         cout << "--- Ruta #" << numero
@@ -187,24 +163,22 @@ public:
     }
 
     void generarMapa(int intersecciones, int calles) {
-        this->mapaGrafo.clear();
+        this->limpiarMapa();
+        ListaDoble<Interseccion<T>*> listaInts;
 
-        Interseccion<T>** ints = new Interseccion<T>*[intersecciones];
         for (int i = 0; i < intersecciones; i++) {
-            Interseccion<int>* nuevo = new Interseccion<int>(to_string(i + 1), rand() % 100, rand() % 100);
+            Interseccion<T>* nuevo = new Interseccion<int>(to_string(i + 1), rand() % 100, rand() % 100);
             addInterseccion(nuevo);
-            ints[i] = nuevo;
+            listaInts.insertarFinal(nuevo);
         }
 
         for (int i = 0; i < calles; i++) {
-            int r1, r2;
-            r1 = rand() % intersecciones;
-            do {
-                r2 = rand() % intersecciones;
-            } while (r1 == r2);
-            addCalle(ints[r1], ints[r2]);
+            int r1 = rand() % intersecciones;
+            int r2;
+            do { r2 = rand() % intersecciones; } while (r1 == r2);
+
+            addCalle(listaInts.obtenerElementoEn(r1), listaInts.obtenerElementoEn(r2));
         }
-        delete[] ints;
     }
 
     Interseccion<T>* buscarInterseccion(string id) {
@@ -257,30 +231,23 @@ public:
 
     void rutasOrdenadasPorDistancia(string idOrigen, string idDestino) {
         ListaDoble<Ruta> todasLasRutas;
-
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 
-        int n = todasLasRutas.getCantidad();
-        Ruta* arrayRutas = new Ruta[n];
+        todasLasRutas.ordenar([](Ruta a, Ruta b) {
+            return a.distanciaTotal <= b.distanciaTotal;
+            });
+
+        cout << "=== Rutas de [" << idOrigen << "] a [" << idDestino
+            << "] ordenadas por distancia (Sin arreglos temporales) ===" << endl;
 
         Nodo<Ruta>* actual = todasLasRutas.getInicio();
-        for (int i = 0; i < n; i++) {
-            arrayRutas[i] = actual->elemento;
+        int i = 1;
+        while (actual != nullptr) {
+            imprimirRuta(i++, actual->elemento);
             actual = actual->siguiente;
         }
 
-        mergeSortRutas(arrayRutas, 0, n - 1);
-
-        cout << "=== Rutas de [" << idOrigen << "] a [" << idDestino
-            << "] ordenadas por distancia ===" << endl;
-
-        for (int i = 0; i < n; i++) {
-            imprimirRuta(i + 1, arrayRutas[i]);
-        }
-
-        cout << "Total de rutas encontradas: " << n << endl;
-
-        delete[] arrayRutas;
+        cout << "Total de rutas encontradas: " << todasLasRutas.getCantidad() << endl;
         liberarRutas(todasLasRutas);
     }
 
