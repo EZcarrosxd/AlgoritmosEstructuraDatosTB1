@@ -7,7 +7,6 @@ private:
     string idInterseccionOrigen;
     string idInterseccionDestino;
     T distanciaMetros;
-    T factorTrafico;
 public:
     Calle() : Entidad() {
         this->idInterseccionDestino = "";
@@ -15,7 +14,6 @@ public:
         this->distanciaMetros = 0;
     }
     Calle(string id, string idO, string idD, T d) : Entidad(id) {
-        this->id = id;
         this->idInterseccionOrigen = idO;
         this->idInterseccionDestino = idD;
         this->distanciaMetros = d;
