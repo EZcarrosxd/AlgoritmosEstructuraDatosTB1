@@ -1,23 +1,17 @@
 #pragma once
-#include <string>
-using namespace std;
+#include "Entidad.h"
 
 template <typename T>
-class Interseccion {
+class Interseccion : public Entidad {
 private:
-    string id;
     T x;
     T y;
 public:
-    Interseccion(string id, T x, T y) {
-        this->id = id;
+    Interseccion(string id, T x, T y) : Entidad(id) {
         this->x = x;
         this->y = y;
     }
     ~Interseccion() {
-    }
-    string getId() {
-        return this->id;
     }
     T getX() {
         return this->x;
@@ -25,7 +19,7 @@ public:
     T getY() {
         return this->y;
     }
-    void imprimir() {
+    void imprimir() override {
         cout << "Interseccion " << this->id << " | PosX: " << this->x << " | PosY: " << this->y;
     }
 };

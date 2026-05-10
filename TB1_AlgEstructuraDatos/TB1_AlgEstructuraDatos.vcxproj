@@ -119,6 +119,7 @@
     <ClInclude Include="Calle.h" />
     <ClInclude Include="Cola.h" />
     <ClInclude Include="Conductor.h" />
+    <ClInclude Include="Entidad.h" />
     <ClInclude Include="GestorArchivos.hpp" />
     <ClInclude Include="Grafo.hpp" />
     <ClInclude Include="Intersecion.h" />
@@ -127,6 +128,7 @@
     <ClInclude Include="Pasajero.h" />
     <ClInclude Include="Pila.h" />
     <ClInclude Include="SolicitudViaje .h" />
+    <ClInclude Include="Usuario.h" />
     <ClInclude Include="Vehiculo.h" />
     <ClInclude Include="Viaje.h" />
   </ItemGroup>

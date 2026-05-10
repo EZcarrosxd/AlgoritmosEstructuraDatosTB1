@@ -1,32 +1,26 @@
 #pragma once
-#include <string>
-using namespace std;
+#include "Entidad.h"
 
 template <typename T>
-class Calle {
+class Calle : public Entidad {
 private:
-    string id;
     string idInterseccionOrigen;
     string idInterseccionDestino;
     T distanciaMetros;
     T factorTrafico;
 public:
-    Calle() {
-        this->id = "";
+    Calle() : Entidad() {
         this->idInterseccionDestino = "";
         this->idInterseccionOrigen = "";
         this->distanciaMetros = 0;
     }
-    Calle(string id, string idO, string idD, T d) {
+    Calle(string id, string idO, string idD, T d) : Entidad(id) {
         this->id = id;
         this->idInterseccionOrigen = idO;
         this->idInterseccionDestino = idD;
         this->distanciaMetros = d;
     }
     ~Calle() {
-    }
-    string getId(void) {
-        return this->id;
     }
     string getIdInterseccionOrigen(void) {
         return this->idInterseccionOrigen;
@@ -37,7 +31,7 @@ public:
     T getDistanciaMetros(void) {
         return this->distanciaMetros;
     }
-    void imprimir(void) {
+    void imprimir(void) override {
         cout << "Calle " << this->id << " | Origen: " << this->idInterseccionOrigen << " | Destino: " << this->idInterseccionDestino;
     }
 };

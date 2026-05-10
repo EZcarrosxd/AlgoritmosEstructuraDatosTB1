@@ -224,7 +224,7 @@ public:
         }
 
         cout << "=== Ruta optima de [" << idOrigen << "] a [" << idDestino << "] ===" << endl;
-        imprimirRuta(1, *optima);
+        imprimirRuta(0, *optima);
 
         liberarRutas(todasLasRutas);
     }

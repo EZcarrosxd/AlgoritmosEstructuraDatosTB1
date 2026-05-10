@@ -13,6 +13,15 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Archivos de encabezado\Clase Usuario y derivados">
+      <UniqueIdentifier>{a725b888-43f9-4134-b0a3-c7de84e2f71d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado\Estructuras de datos">
+      <UniqueIdentifier>{8ebd86d1-8108-4626-9759-0a56f63e3d0e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado\Clase Entidad y derivados">
+      <UniqueIdentifier>{9f1aa0ba-e8c8-48ec-bcbd-1b94ee3d5b6f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TB1.cpp">
@@ -20,21 +29,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Conductor.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Grafo.hpp">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Intersecion.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Pasajero.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Calle.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
     <ClInclude Include="SolicitudViaje .h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
@@ -50,20 +44,41 @@
     <ClInclude Include="Bloque de Gestión, Historial y Soporte.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="ListaDoble.hpp">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="ListaEnlazada.hpp">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Cola.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Pila.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
     <ClInclude Include="GestorArchivos.hpp">
       <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="Usuario.h">
+      <Filter>Archivos de encabezado\Clase Usuario y derivados</Filter>
+    </ClInclude>
+    <ClInclude Include="Conductor.h">
+      <Filter>Archivos de encabezado\Clase Usuario y derivados</Filter>
+    </ClInclude>
+    <ClInclude Include="Pasajero.h">
+      <Filter>Archivos de encabezado\Clase Usuario y derivados</Filter>
+    </ClInclude>
+    <ClInclude Include="Grafo.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
+    <ClInclude Include="Pila.h">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
+    <ClInclude Include="ListaDoble.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
+    <ClInclude Include="ListaEnlazada.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
+    <ClInclude Include="Cola.h">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
+    <ClInclude Include="Entidad.h">
+      <Filter>Archivos de encabezado\Clase Entidad y derivados</Filter>
+    </ClInclude>
+    <ClInclude Include="Intersecion.h">
+      <Filter>Archivos de encabezado\Clase Entidad y derivados</Filter>
+    </ClInclude>
+    <ClInclude Include="Calle.h">
+      <Filter>Archivos de encabezado\Clase Entidad y derivados</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
