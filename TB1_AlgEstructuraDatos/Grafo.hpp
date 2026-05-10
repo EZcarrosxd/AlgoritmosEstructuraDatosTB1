@@ -2,10 +2,9 @@
 #include "ListaEnlazada.hpp"
 #include "ListaDoble.hpp"
 #include "Intersecion.h"
-#include <iostream>
+#include "Pila.h"
 #include <map>
 #include <cmath>
-#include <limits>
 
 template <typename T>
 class Grafo {
@@ -21,18 +20,16 @@ private:
     };
 
     void dfsRecolectar(Interseccion<T>* actual, Interseccion<T>* destino,
-        map<Interseccion<T>*, bool>& visitados, ListaDoble<Paso>& rutaActual,
+        map<Interseccion<T>*, bool>& visitados, Pila<pair<Interseccion<T>*, Calle<T>>>& pilaRuta,
         T distanciaAcumulada, ListaDoble<Ruta>& todasLasRutas) {
         if (actual == destino) {
             Ruta nuevaRuta;
             nuevaRuta.distanciaTotal = distanciaAcumulada;
             nuevaRuta.camino = new ListaDoble<Paso>();
 
-            Nodo<Paso>* aux = rutaActual.getInicio();
-            while (aux != nullptr) {
-                nuevaRuta.camino->insertarFinal(aux->elemento);
-                aux = aux->siguiente;
-            }
+            vector<Paso> rutaOrdenada = pilaRuta.copiarAVector();
+            for (auto& paso : rutaOrdenada)
+                nuevaRuta.camino->insertarFinal(paso);
 
             todasLasRutas.insertarFinal(nuevaRuta);
             return;
@@ -51,40 +48,18 @@ private:
             Interseccion<T>* vecino = buscarInterseccion(idVecino);
 
             if (vecino != nullptr && !visitados[vecino]) {
-                rutaActual.insertarFinal({ vecino, calle });
+                pilaRuta.apilar({ vecino, calle });
 
-                dfsRecolectar(vecino, destino, visitados, rutaActual,
+                dfsRecolectar(vecino, destino, visitados, pilaRuta,
                     distanciaAcumulada + calle.getDistanciaMetros(),
                     todasLasRutas);
 
-                rutaActual.eliminarFinal();
+                pilaRuta.desapilar();
             }
             nodo = nodo->siguiente;
         }
+
         visitados[actual] = false;
-    }
-
-    void imprimirRuta(int numero, Ruta& ruta) {
-        cout << "--- Ruta #" << numero
-            << " | Distancia total: " << ruta.distanciaTotal << " m ---" << endl;
-
-        Nodo<Paso>* actual = ruta.camino->getInicio();
-
-        auto imprimirCalle = [](string id, T dist, string id2) {
-            cout << " --[Calle " << id << ", dist: " << dist << " m]--> " << "[" << id2 << "]";
-            };
-
-        if (actual != nullptr) {
-            cout << "  [" << actual->elemento.first->getId() << "]";
-            actual = actual->siguiente;
-
-            while (actual != nullptr) {
-                Calle<T> c = actual->elemento.second;
-                imprimirCalle(c.getId(), c.getDistanciaMetros(), actual->elemento.first->getId());
-                actual = actual->siguiente;
-            }
-        }
-        cout << endl << endl;
     }
 
     bool recolectarRutas(string idOrigen, string idDestino, ListaDoble<Ruta>& todasLasRutas) {
@@ -108,17 +83,38 @@ private:
         for (auto& par : this->mapaGrafo)
             visitados[par.first] = false;
 
-        ListaDoble<Paso> rutaActual;
-        rutaActual.insertarFinal({ origen, Calle<T>() });
+        Pila<pair<Interseccion<T>*, Calle<T>>> pilaRuta;
+        pilaRuta.apilar({ origen, Calle<T>() });
 
-        dfsRecolectar(origen, destino, visitados, rutaActual, T(0), todasLasRutas);
+        dfsRecolectar(origen, destino, visitados, pilaRuta, T(0), todasLasRutas);
 
-        if (todasLasRutas.estaVacio()) {
+        if (todasLasRutas.getCantidad() == 0) {
             cout << "No existe ninguna ruta entre los vertices indicados." << endl;
             return false;
         }
-
         return true;
+    }
+    void imprimirRuta(int numero, Ruta& ruta) {
+        cout << "--- Ruta #" << numero
+            << " | Distancia total: " << ruta.distanciaTotal << " m ---" << endl;
+
+        Nodo<Paso>* actual = ruta.camino->getInicio();
+
+        auto imprimirCalle = [](string id, T dist, string id2) {
+            cout << " --[Calle " << id << ", dist: " << dist << " m]--> " << "[" << id2 << "]";
+            };
+
+        if (actual != nullptr) {
+            cout << "  [" << actual->elemento.first->getId() << "]";
+            actual = actual->siguiente;
+
+            while (actual != nullptr) {
+                Calle<T> c = actual->elemento.second;
+                imprimirCalle(c.getId(), c.getDistanciaMetros(), actual->elemento.first->getId());
+                actual = actual->siguiente;
+            }
+        }
+        cout << endl << endl;
     }
 
     void liberarRutas(ListaDoble<Ruta>& rutas) {
@@ -171,8 +167,8 @@ public:
             int r1 = rand() % intersecciones;
             int r2;
             do { r2 = rand() % intersecciones; } while (r1 == r2);
-
             addCalle(listaInts.obtenerElementoEn(r1), listaInts.obtenerElementoEn(r2));
+            _sleep(5);
         }
     }
 

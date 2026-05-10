@@ -1,6 +1,7 @@
-#pragma once
+﻿#pragma once
 #include <iostream>
 #include <functional>
+#include <vector>
 
 template <typename T>
 class NodoPila {
@@ -63,4 +64,15 @@ public:
     }
 
     int getCantidad() { return cantidad; }
+
+    vector<T> copiarAVector() {
+        vector<T> resultado;
+        NodoPila<T>* aux = tope;
+        while (aux != nullptr) {
+            resultado.push_back(aux->elemento);
+            aux = aux->siguiente;
+        }
+        reverse(resultado.begin(), resultado.end());
+        return resultado;
+    }
 };

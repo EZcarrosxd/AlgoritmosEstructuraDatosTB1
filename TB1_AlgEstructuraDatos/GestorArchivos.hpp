@@ -6,6 +6,8 @@
 #include "Bloque de Gestión, Historial y Soporte.h"
 #include "Vehiculo.h"
 #include "Bloque financiero.h"
+#include <set>
+#include <iomanip>
 
 template <typename T>
 class GestorArchivos {
@@ -14,24 +16,30 @@ public:
     static void guardarMapa(Grafo<T>* grafo, std::string archivoInter, std::string archivoCalles) {
         std::ofstream archivoI(archivoInter);
         if (archivoI.is_open()) {
+            archivoI << std::fixed << std::setprecision(6);
             for (auto const& par : grafo->getMapaGrafo()) {
                 auto inter = par.first;
-                archivoI << inter->getId() << " " << inter->getX() << " " << inter->getY() << std::endl;
+                archivoI << inter->getId() << " "
+                    << inter->getX() << " "
+                    << inter->getY() << "\n";
             }
             archivoI.close();
         }
+        std::set<std::string> idsGuardados;
 
         std::ofstream archivoC(archivoCalles);
         if (archivoC.is_open()) {
+            archivoC << std::fixed << std::setprecision(6);
             for (auto const& par : grafo->getMapaGrafo()) {
-                auto inter = par.first;
-                auto lista = par.second;
-                NodoCalle<T>* actual = lista->getHead();
+                NodoCalle<T>* actual = par.second->getHead();
                 while (actual != nullptr) {
                     Calle<T>& c = actual->valor;
-                    if (c.getIdInterseccionOrigen() == inter->getId()) {
-                        archivoC << c.getId() << " " << c.getIdInterseccionOrigen() << " "
-                            << c.getIdInterseccionDestino() << " " << c.getDistanciaMetros() << std::endl;
+                    if (idsGuardados.find(c.getId()) == idsGuardados.end()) {
+                        archivoC << c.getId() << " "
+                            << c.getIdInterseccionOrigen() << " "
+                            << c.getIdInterseccionDestino() << " "
+                            << c.getDistanciaMetros() << "\n";
+                        idsGuardados.insert(c.getId());
                     }
                     actual = actual->siguiente;
                 }
@@ -41,33 +49,40 @@ public:
     }
 
     static void cargarMapa(Grafo<T>* grafo, std::string archivoInter, std::string archivoCalles) {
-        grafo->limpiarMapa(); 
+        grafo->limpiarMapa();
 
         std::ifstream archivoI(archivoInter);
-        std::string linea, id;
-        T x, y;
+        std::string linea;
         if (archivoI.is_open()) {
             while (std::getline(archivoI, linea)) {
+                if (linea.empty()) continue;
                 std::stringstream ss(linea);
-                if (ss >> id >> x >> y) {
+                std::string id;
+                T x, y;
+                if (ss >> id >> x >> y)
                     grafo->addInterseccion(new Interseccion<T>(id, x, y));
-                }
             }
             archivoI.close();
         }
 
         std::ifstream archivoC(archivoCalles);
-        std::string idCalle, idO, idD;
-        T dist;
         if (archivoC.is_open()) {
             while (std::getline(archivoC, linea)) {
+                if (linea.empty()) continue;
                 std::stringstream ss(linea);
-                if (ss >> idCalle >> idO >> idD >> dist) {
+                std::string idCalle, idO, idD, distStr;
+                if (!(ss >> idCalle >> idO >> idD >> distStr)) continue;
+
+                try {
+                    T dist = static_cast<T>(std::stod(distStr));
                     auto v1 = grafo->buscarInterseccion(idO);
                     auto v2 = grafo->buscarInterseccion(idD);
-                    if (v1 && v2) {
+                    if (v1 && v2)
                         grafo->addCalleExistente(idCalle, v1, v2, dist);
-                    }
+                }
+                catch (const std::exception& e) {
+                    std::cerr << "Error al cargar calle [" << idCalle << "]: "
+                        << e.what() << std::endl;
                 }
             }
             archivoC.close();
