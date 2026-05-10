@@ -5,9 +5,13 @@
 template <typename T>
 class Conductor : public Usuario<T> {
 private:
-    Pasajero* pasajero;
+    Pasajero<T>* pasajero;
     Vehiculo* automovil;
 public:
+    Conductor(string nombre, Interseccion<T>* inter) : Usuario<T>(nombre, inter) {
+        this->pasajero = nullptr;
+        this->automovil = nullptr;
+    }
     Conductor(string nombre, Interseccion<T>* inter, Vehiculo* carro) : Usuario<T>(nombre, inter) {
         this->pasajero = nullptr;
         this->automovil = carro;
@@ -16,10 +20,10 @@ public:
         delete this->pasajero;
         delete this->automovil;
     }
-    void setPasajero(Pasajero* pasajero) {
+    void setPasajero(Pasajero<T>* pasajero) {
         this->pasajero = pasajero;
     }
-    Pasajero* getPasajero(void) {
+    Pasajero<T>* getPasajero(void) {
         return this->pasajero;
     }
     Vehiculo* getAutomovil(void) {

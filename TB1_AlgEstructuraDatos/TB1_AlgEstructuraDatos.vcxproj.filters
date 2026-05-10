@@ -22,6 +22,15 @@
     <Filter Include="Archivos de encabezado\Clase Entidad y derivados">
       <UniqueIdentifier>{9f1aa0ba-e8c8-48ec-bcbd-1b94ee3d5b6f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Archivos de encabezado\Clase Usuario y derivados\Vehiculo">
+      <UniqueIdentifier>{73f39798-9b93-4c0e-b7bc-9bd5e8ca5218}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado\Archivos">
+      <UniqueIdentifier>{6218c20a-436d-4370-8250-b286c27f8374}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado\Controlador">
+      <UniqueIdentifier>{a471aba8-5ec2-426e-9fdb-468e83babe7b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TB1.cpp">
@@ -35,16 +44,10 @@
     <ClInclude Include="Viaje.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="Vehiculo.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
     <ClInclude Include="Bloque financiero.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="Bloque de Gestión, Historial y Soporte.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="GestorArchivos.hpp">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="Usuario.h">
@@ -79,6 +82,15 @@
     </ClInclude>
     <ClInclude Include="Calle.h">
       <Filter>Archivos de encabezado\Clase Entidad y derivados</Filter>
+    </ClInclude>
+    <ClInclude Include="Vehiculo.h">
+      <Filter>Archivos de encabezado\Clase Usuario y derivados\Vehiculo</Filter>
+    </ClInclude>
+    <ClInclude Include="GestorArchivos.hpp">
+      <Filter>Archivos de encabezado\Archivos</Filter>
+    </ClInclude>
+    <ClInclude Include="Controlador.hpp">
+      <Filter>Archivos de encabezado\Controlador</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

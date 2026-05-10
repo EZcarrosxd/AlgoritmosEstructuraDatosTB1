@@ -140,6 +140,23 @@ public:
     Nodo<T>* getInicio() { return inicio; }
     int getCantidad() { return cantidad; }
 
+    void recorrer(std::function<void(T)> accion) {
+        Nodo<T>* actual = this->inicio;
+        while (actual != nullptr) {
+            accion(actual->elemento);
+            actual = actual->siguiente;
+        }
+    }
+
+    void limpiar() {
+        while (this->inicio != nullptr) {
+            Nodo<T>* temp = this->inicio;
+            this->inicio = this->inicio->siguiente;
+            delete temp;
+        }
+        this->inicio = this->fin = nullptr;
+        this->cantidad = 0;
+    }
 private:
     // *******************HECHO CON IA****************************
     Nodo<T>* mergeSortRec(Nodo<T>* head, std::function<bool(T, T)> comp) {
