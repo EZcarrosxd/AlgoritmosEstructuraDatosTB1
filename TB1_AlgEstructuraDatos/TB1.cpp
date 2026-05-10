@@ -43,7 +43,7 @@ int main() {
     Cola<SolicitudViaje> filaSolicitudes;
     Pila<string> historialAcciones;
     int opcion = 0;
-    int inter, calles;
+    int inter, calles, cond;
     string nombre, id1, id2;
     SolicitudViaje nuevaSolicitud;
     Pasajero<int>* pasajero;
@@ -95,6 +95,9 @@ int main() {
             cout << "Ingrese el numero de calles: ";
             cin >> calles;
             mapaCiudad->generarMapa(inter, calles);
+            cout << "Ingrese el numero de conductores: ";
+            cin >> cond;
+            cout << "Mapa generado exitosamente!" << endl;
             break;
         case 2:
             cout << "--- MAPA DE INTERSECCIONES Y CALLES ---" << endl;
