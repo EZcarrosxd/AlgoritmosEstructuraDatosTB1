@@ -141,7 +141,6 @@ public:
 
         case 3:
         {
-            //********************************HECHO POR IA********************************
             cout << "--- INICIAR NUEVO VIAJE ---" << endl;
             cout << "Ingrese su nombre: ";
             cin >> nombre;
@@ -163,33 +162,27 @@ public:
                 break;
             }
 
-            // 1. Registro del pasajero en el sistema
             pasajero = new Pasajero<T>(nombre, interOrigen);
             registroPasajeros.insertarFinal(pasajero);
             GestorArchivos<T>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
 
-            // 2. Creacion de la solicitud y entrada a la COLA
             nuevaSolicitud.idSolicitud = "SV-" + to_string(filaSolicitudes.getTamanio() + 1);
             nuevaSolicitud.idPasajero = nombre;
             nuevaSolicitud.idInterseccionOrigen = id1;
             nuevaSolicitud.idInterseccionDestino = id2;
             filaSolicitudes.encolar(nuevaSolicitud);
 
-            // 3. Intento de ASIGNACIÓN de conductor
             Conductor<T>* asignado = buscarConductorCercano(interOrigen);
 
             if (asignado != nullptr) {
-                //Conductor encontrado
                 cambiarColor(Verde_claro);
                 cout << "\n[SISTEMA]: Conductor encontrado!" << endl;
                 cout << "Asignado: " << asignado->getNombre() << " en camino." << endl;
 
-                // Actualizamos estados
                 asignado->setDisponibilidad(false);
                 asignado->setPasajero(pasajero);
-                filaSolicitudes.desencolar(); // Sale de la cola de espera
+                filaSolicitudes.desencolar();
 
-                // Mostramos las rutas al usuario
                 cambiarColor(Blanco);
                 mapaCiudad->imprimirRutas(id1, id2);
                 cambiarColor(Verde);
@@ -198,7 +191,6 @@ public:
                 historialAcciones.apilar("Viaje iniciado: " + nombre + " asignado a " + asignado->getNombre());
             }
             else {
-                // ESPERA: No hay conductores libres
                 cambiarColor(Amarillo);
                 cout << "\n[SISTEMA]: No hay conductores disponibles en este momento." << endl;
                 cout << "Tu solicitud ha sido guardada en la fila de espera." << endl;
@@ -274,15 +266,12 @@ public:
         system("cls");
     }
 
-    //***********************HECHO POR IA***********************************//
     Conductor<T>* buscarConductorCercano(Interseccion<T>* origen) {
         Conductor<T>* mejorOpcion = nullptr;
         T distanciaMinima = -1;
 
-        // Usamos una lambda para recorrer la ListaDoble [cite: 72]
         registroConductores.recorrer([&](Conductor<T>* c) {
             if (c->estaDisponible() && c->getPasajero() == nullptr) {
-                // Calculamos la distancia euclidiana "al primer toque"
                 T dx = c->getInterseccion()->getX() - origen->getX();
                 T dy = c->getInterseccion()->getY() - origen->getY();
                 T dist = sqrt(pow(dx, 2) + pow(dy, 2));
