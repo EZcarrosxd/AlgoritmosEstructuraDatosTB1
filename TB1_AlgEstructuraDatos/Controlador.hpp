@@ -59,7 +59,7 @@ public:
     }
     void imprimirMenu(void) {
         auto imprimir = [=]() {
-            cambiarColor(Blanco);
+            System::Console::ForegroundColor = System::ConsoleColor::White;
             cout << endl << " /$$   /$$ /$$" << endl;
             cout << "| $$  | $$| $$" << endl;
             cout << "| $$  | $$| $$$$$$$   /$$$$$$   /$$$$$$" << endl;
@@ -69,9 +69,9 @@ public:
             cout << "|  $$$$$$/| $$$$$$$/|  $$$$$$$| $$" << endl;
             cout << " \\______/ |_______/  \\_______/|__/" << endl;
             cout << endl;
-            cambiarColor(Azul_claro);
+            System::Console::ForegroundColor = System::ConsoleColor::Blue;
             cout << endl << "MENU DE OPCIONES:" << endl;
-            cambiarColor(Aguamarina_claro);
+            System::Console::ForegroundColor = System::ConsoleColor::Cyan;
             cout << "[1]: Generar nuevo mapa" << endl;
             cout << "[2]: Mostrar mapa" << endl;
             cout << "[3]: Iniciar viaje" << endl;
@@ -81,9 +81,9 @@ public:
             cout << "[7]: Respaldar infraestructura vial en disco" << endl;
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
             cout << "[0]: Salir" << endl;
-            cambiarColor(Rojo_claro);
+            System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
-            cambiarColor(Blanco);
+            System::Console::ForegroundColor = System::ConsoleColor::White;
             return;
             };
         imprimir();
@@ -281,7 +281,7 @@ public:
 
         // Usamos una lambda para recorrer la ListaDoble [cite: 72]
         registroConductores.recorrer([&](Conductor<T>* c) {
-            if (c->estaDisponible()) {
+            if (c->estaDisponible() && c->getPasajero() == nullptr) {
                 // Calculamos la distancia euclidiana "al primer toque"
                 T dx = c->getInterseccion()->getX() - origen->getX();
                 T dy = c->getInterseccion()->getY() - origen->getY();
