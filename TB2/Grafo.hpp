@@ -1,0 +1,262 @@
+﻿#pragma once
+#include "ListaEnlazada.hpp"
+#include "ListaDoble.hpp"
+#include "Intersecion.h"
+#include "Pila.h"
+#include <map>
+#include <cmath>
+
+template <typename T>
+class Grafo {
+private:
+    map<Interseccion<T>*, ListaEnlazadaCalles<T>*> mapaGrafo;
+
+    using Paso = pair<Interseccion<T>*, Calle<T>>;
+
+    struct Ruta {
+        T distanciaTotal;
+        ListaDoble<Paso>* camino;
+        Ruta() : distanciaTotal(0), camino(nullptr) {}
+    };
+
+    void dfsRecolectar(Interseccion<T>* actual, Interseccion<T>* destino,
+        map<Interseccion<T>*, bool>& visitados, Pila<pair<Interseccion<T>*, Calle<T>>>& pilaRuta,
+        T distanciaAcumulada, ListaDoble<Ruta>& todasLasRutas) {
+        if (actual == destino) {
+            Ruta nuevaRuta;
+            nuevaRuta.distanciaTotal = distanciaAcumulada;
+            nuevaRuta.camino = new ListaDoble<Paso>();
+
+            vector<Paso> rutaOrdenada = pilaRuta.copiarAVector();
+            for (auto& paso : rutaOrdenada)
+                nuevaRuta.camino->insertarFinal(paso);
+
+            todasLasRutas.insertarFinal(nuevaRuta);
+            return;
+        }
+
+        visitados[actual] = true;
+
+        NodoCalle<T>* nodo = this->mapaGrafo[actual]->getHead();
+        while (nodo != nullptr) {
+            Calle<T>& calle = nodo->valor;
+
+            string idVecino = (calle.getIdInterseccionOrigen() == actual->getId())
+                ? calle.getIdInterseccionDestino()
+                : calle.getIdInterseccionOrigen();
+
+            Interseccion<T>* vecino = buscarInterseccion(idVecino);
+
+            if (vecino != nullptr && !visitados[vecino]) {
+                pilaRuta.apilar({ vecino, calle });
+
+                dfsRecolectar(vecino, destino, visitados, pilaRuta,
+                    distanciaAcumulada + calle.getDistanciaMetros(),
+                    todasLasRutas);
+
+                pilaRuta.desapilar();
+            }
+            nodo = nodo->siguiente;
+        }
+
+        visitados[actual] = false;
+    }
+
+    bool recolectarRutas(string idOrigen, string idDestino, ListaDoble<Ruta>& todasLasRutas) {
+        Interseccion<T>* origen = buscarInterseccion(idOrigen);
+        Interseccion<T>* destino = buscarInterseccion(idDestino);
+
+        if (origen == nullptr) {
+            cout << "Interseccion origen '" << idOrigen << "' no encontrada." << endl;
+            return false;
+        }
+        if (destino == nullptr) {
+            cout << "Interseccion destino '" << idDestino << "' no encontrada." << endl;
+            return false;
+        }
+        if (origen == destino) {
+            cout << "Origen y destino son el mismo vertice." << endl;
+            return false;
+        }
+
+        map<Interseccion<T>*, bool> visitados;
+        for (auto& par : this->mapaGrafo)
+            visitados[par.first] = false;
+
+        Pila<pair<Interseccion<T>*, Calle<T>>> pilaRuta;
+        pilaRuta.apilar({ origen, Calle<T>() });
+
+        dfsRecolectar(origen, destino, visitados, pilaRuta, T(0), todasLasRutas);
+
+        if (todasLasRutas.getCantidad() == 0) {
+            cout << "No existe ninguna ruta entre los vertices indicados." << endl;
+            return false;
+        }
+        return true;
+    }
+    void imprimirRuta(int numero, Ruta& ruta) {
+        cout << "--- Ruta #" << numero
+            << " | Distancia total: " << ruta.distanciaTotal << " m ---" << endl;
+
+        Nodo<Paso>* actual = ruta.camino->getInicio();
+
+        auto imprimirCalle = [](string id, T dist, string id2) {
+            cout << " --[Calle " << id << ", dist: " << dist << " m]--> " << "[" << id2 << "]";
+            };
+
+        if (actual != nullptr) {
+            cout << "  [" << actual->elemento.first->getId() << "]";
+            actual = actual->siguiente;
+
+            while (actual != nullptr) {
+                Calle<T> c = actual->elemento.second;
+                imprimirCalle(c.getId(), c.getDistanciaMetros(), actual->elemento.first->getId());
+                actual = actual->siguiente;
+            }
+        }
+        cout << endl << endl;
+    }
+
+    void liberarRutas(ListaDoble<Ruta>& rutas) {
+        Nodo<Ruta>* aux = rutas.getInicio();
+        while (aux != nullptr) {
+            delete aux->elemento.camino;
+            aux = aux->siguiente;
+        }
+    }
+
+public:
+    Grafo() {}
+
+    ~Grafo() {
+        limpiarMapa();
+    }
+
+    void addInterseccion(Interseccion<T>* nuevo) {
+        this->mapaGrafo[nuevo] = new ListaEnlazadaCalles<T>();
+    }
+
+    void addCalle(Interseccion<T>* vertice1, Interseccion<T>* vertice2) {
+        string id = to_string(1 + rand() % 201);
+        T distancia = sqrt(pow((vertice1->getX() - vertice2->getX()), 2) + pow((vertice1->getY() - vertice2->getY()), 2));
+        Calle<T> calle(id, vertice1->getId(), vertice2->getId(), distancia);
+        this->mapaGrafo[vertice1]->addLast(calle);
+        this->mapaGrafo[vertice2]->addLast(calle);
+    }
+
+    void imprimirRelaciones(void) {
+        for (auto elemento : this->mapaGrafo) {
+            elemento.first->imprimir();
+            cout << ": " << endl;
+            elemento.second->imprimirElementos();
+            cout << endl;
+        }
+    }
+
+    void generarMapa(int intersecciones, int calles) {
+        this->limpiarMapa();
+        ListaDoble<Interseccion<T>*> listaInts;
+
+        for (int i = 0; i < intersecciones; i++) {
+            Interseccion<T>* nuevo = new Interseccion<int>(to_string(i + 1), rand() % 100, rand() % 100);
+            addInterseccion(nuevo);
+            listaInts.insertarFinal(nuevo);
+        }
+
+        for (int i = 0; i < calles; i++) {
+            int r1 = rand() % intersecciones;
+            int r2;
+            do { r2 = rand() % intersecciones; } while (r1 == r2);
+            addCalle(listaInts.obtenerElementoEn(r1), listaInts.obtenerElementoEn(r2));
+            _sleep(5);
+        }
+    }
+
+    Interseccion<T>* buscarInterseccion(string id) {
+        for (auto elemento : this->mapaGrafo) {
+            if (elemento.first->getId() == id) {
+                return elemento.first;
+            }
+        }
+        return nullptr;
+    }
+
+    void imprimirRutas(string idOrigen, string idDestino) {
+        ListaDoble<Ruta> todasLasRutas;
+
+        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
+
+        cout << "=== Rutas de [" << idOrigen << "] a [" << idDestino << "] ===" << endl;
+
+        Nodo<Ruta>* actual = todasLasRutas.getInicio();
+        int i = 1;
+        while (actual != nullptr) {
+            imprimirRuta(i++, actual->elemento);
+            actual = actual->siguiente;
+        }
+
+        cout << "Total de rutas encontradas: " << todasLasRutas.getCantidad() << endl;
+        liberarRutas(todasLasRutas);
+    }
+
+    void rutaOptima(string idOrigen, string idDestino) {
+        ListaDoble<Ruta> todasLasRutas;
+
+        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
+
+        Nodo<Ruta>* actual = todasLasRutas.getInicio();
+        Ruta* optima = &(actual->elemento);
+
+        while (actual != nullptr) {
+            if (actual->elemento.distanciaTotal < optima->distanciaTotal) {
+                optima = &(actual->elemento);
+            }
+            actual = actual->siguiente;
+        }
+
+        cout << "=== Ruta optima de [" << idOrigen << "] a [" << idDestino << "] ===" << endl;
+        imprimirRuta(0, *optima);
+
+        liberarRutas(todasLasRutas);
+    }
+
+    void rutasOrdenadasPorDistancia(string idOrigen, string idDestino) {
+        ListaDoble<Ruta> todasLasRutas;
+        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
+
+        todasLasRutas.ordenar([](Ruta a, Ruta b) {
+            return a.distanciaTotal <= b.distanciaTotal;
+            });
+
+        cout << "=== Rutas de [" << idOrigen << "] a [" << idDestino
+            << "] ordenadas por distancia (Sin arreglos temporales) ===" << endl;
+
+        Nodo<Ruta>* actual = todasLasRutas.getInicio();
+        int i = 1;
+        while (actual != nullptr) {
+            imprimirRuta(i++, actual->elemento);
+            actual = actual->siguiente;
+        }
+
+        cout << "Total de rutas encontradas: " << todasLasRutas.getCantidad() << endl;
+        liberarRutas(todasLasRutas);
+    }
+
+    map<Interseccion<T>*, ListaEnlazadaCalles<T>*>& getMapaGrafo() {
+        return this->mapaGrafo;
+    }
+
+    void limpiarMapa() {
+        for (auto elemento : this->mapaGrafo) {
+            delete elemento.first;
+            delete elemento.second;
+        }
+        this->mapaGrafo.clear();
+    }
+
+    void addCalleExistente(string id, Interseccion<T>* v1, Interseccion<T>* v2, T distancia) {
+        Calle<T> calle(id, v1->getId(), v2->getId(), distancia);
+        this->mapaGrafo[v1]->addLast(calle);
+        this->mapaGrafo[v2]->addLast(calle);
+    }
+};

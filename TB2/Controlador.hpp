@@ -1,0 +1,287 @@
+#pragma once
+#include <iostream>
+#include "Grafo.hpp"
+#include "ListaDoble.hpp"
+#include "Cola.h"
+#include "Pila.h"
+#include "Pasajero.h"
+#include "Conductor.h"
+#include "SolicitudViaje .h"
+#include "GestorArchivos.hpp"
+#include <Windows.h>
+#include <conio.h>
+
+#define Negro 0
+#define Azul 1
+#define Verde 2
+#define Aguamarina 3
+#define Rojo 4
+#define Purpura 5
+#define Amarillo 6
+#define Blanco 7
+#define Gris 8
+#define Azul_claro 9
+#define Verde_claro 10
+#define Aguamarina_claro 11
+#define Rojo_claro 12
+#define Purpura_claro 13
+#define Amarillo_claro 14
+#define Blanco_brillante 15
+
+template <typename T>
+class Controlador {
+private:
+    Grafo<T>* mapaCiudad;
+	ListaDoble<Pasajero<T>*> registroPasajeros;
+	ListaDoble<Conductor<T>*> registroConductores;
+	Cola<SolicitudViaje> filaSolicitudes;
+	Pila<string> historialAcciones;
+	SolicitudViaje nuevaSolicitud;
+    string nombre, id1, id2;
+    int inter, calles, cond;
+    Pasajero<T>* pasajero;
+    Interseccion<T>* interOrigen;
+    bool viajeIniciado;
+public:
+	Controlador() {
+        this->mapaCiudad = new Grafo<T>();
+        this->viajeIniciado = false;
+	}
+	~Controlador() {
+        delete this->mapaCiudad;
+	}
+    void cambiarColor(int color) {
+        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+        auto cambiar = [=](int color) {
+            SetConsoleTextAttribute(hConsole, color);
+            };
+        cambiar(color);
+    }
+    void imprimirMenu(void) {
+        auto imprimir = [=]() {
+            System::Console::ForegroundColor = System::ConsoleColor::White;
+            cout << endl << " /$$   /$$ /$$" << endl;
+            cout << "| $$  | $$| $$" << endl;
+            cout << "| $$  | $$| $$$$$$$   /$$$$$$   /$$$$$$" << endl;
+            cout << "| $$  | $$| $$__  $$ /$$__  $$ /$$__  $$" << endl;
+            cout << "| $$  | $$| $$  \\ $$| $$$$$$$$| $$  \\__/" << endl;
+            cout << "| $$  | $$| $$  | $$| $$_____/| $$" << endl;
+            cout << "|  $$$$$$/| $$$$$$$/|  $$$$$$$| $$" << endl;
+            cout << " \\______/ |_______/  \\_______/|__/" << endl;
+            cout << endl;
+            System::Console::ForegroundColor = System::ConsoleColor::Blue;
+            cout << endl << "MENU DE OPCIONES:" << endl;
+            System::Console::ForegroundColor = System::ConsoleColor::Cyan;
+            cout << "[1]: Generar nuevo mapa" << endl;
+            cout << "[2]: Mostrar mapa" << endl;
+            cout << "[3]: Iniciar viaje" << endl;
+            cout << "[4]: Mostrar estado de viajes" << endl;
+            cout << "[5]: Ordenar rutas por distancia" << endl;
+            cout << "[6]: Mostrar historial de acciones" << endl;
+            cout << "[7]: Respaldar infraestructura vial en disco" << endl;
+            cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
+            cout << "[0]: Salir" << endl;
+            System::Console::ForegroundColor = System::ConsoleColor::Red;
+            cout << "Ingrese una opcion: ";
+            System::Console::ForegroundColor = System::ConsoleColor::White;
+            return;
+            };
+        imprimir();
+    }
+    void cargarArchivos(void) {
+        GestorArchivos<T>::cargarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+        GestorArchivos<T>::cargarPasajeros(registroPasajeros, mapaCiudad, "pasajeros.txt");
+        GestorArchivos<T>::cargarConductores(registroConductores, mapaCiudad, "conductores.txt");
+        historialAcciones.apilar("Sistema inicializado: Datos cargados automaticamente.");
+    }
+    void opciones(int opcion) {
+        switch (opcion) {
+        case 1:
+        {
+            cout << "Ingrese el numero de intersecciones: ";
+            cin >> inter;
+            cout << "Ingrese el numero de calles: ";
+            cin >> calles;
+
+            mapaCiudad->generarMapa(inter, calles);
+
+            registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
+            registroPasajeros.limpiar();
+            registroConductores.recorrer([](Conductor<T>* c) { delete c; });
+            registroConductores.limpiar();
+
+
+            string nombres[] = { "Juan Perez", "Carlos Mendoza", "Luis Rodriguez", "Miguel Garcia", "Jorge Chavez" };
+            string modelos[] = { "Toyota Yaris", "Kia Rio", "Hyundai Accent", "Nissan Sentra", "Chevrolet Sail" };
+
+            for (int i = 0; i < 5; i++) {
+                string idInter = to_string((rand() % inter) + 1);
+                Interseccion<T>* punto = mapaCiudad->buscarInterseccion(idInter);
+
+                if (punto != nullptr) {
+                    Vehiculo* v = new Vehiculo("PLAT-" + nombres[i], modelos[i], "Gris", 2026, "Premium");
+                    Conductor<T>* cond = new Conductor<T>(nombres[i], punto, v);
+                    registroConductores.insertarFinal(cond);
+                }
+            }
+
+            cambiarColor(Verde_claro);
+            cout << "\n[SISTEMA]: Mapa generado" << endl;
+
+            GestorArchivos<T>::guardarConductores(registroConductores, "conductores.txt");
+
+            viajeIniciado = false;
+            historialAcciones.apilar("Mapa y conductores generados y respaldados en disco.");
+            break;
+        }
+        case 2:
+            cout << "--- MAPA DE INTERSECCIONES Y CALLES ---" << endl;
+            mapaCiudad->imprimirRelaciones();
+            break;
+
+        case 3:
+        {
+            cout << "--- INICIAR NUEVO VIAJE ---" << endl;
+            cout << "Ingrese su nombre: ";
+            cin >> nombre;
+
+            cout << "Ingrese el ID de la interseccion de origen: ";
+            cin >> id1;
+            interOrigen = mapaCiudad->buscarInterseccion(id1);
+            if (interOrigen == nullptr) {
+                cambiarColor(Rojo);
+                cout << "Error: La interseccion de origen no existe." << endl;
+                break;
+            }
+
+            cout << "Ingrese el ID de la interseccion de destino: ";
+            cin >> id2;
+            if (mapaCiudad->buscarInterseccion(id2) == nullptr) {
+                cambiarColor(Rojo);
+                cout << "Error: La interseccion de destino no existe." << endl;
+                break;
+            }
+
+            pasajero = new Pasajero<T>(nombre, interOrigen);
+            registroPasajeros.insertarFinal(pasajero);
+            GestorArchivos<T>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
+
+            nuevaSolicitud.idSolicitud = "SV-" + to_string(filaSolicitudes.getTamanio() + 1);
+            nuevaSolicitud.idPasajero = nombre;
+            nuevaSolicitud.idInterseccionOrigen = id1;
+            nuevaSolicitud.idInterseccionDestino = id2;
+            filaSolicitudes.encolar(nuevaSolicitud);
+
+            Conductor<T>* asignado = buscarConductorCercano(interOrigen);
+
+            if (asignado != nullptr) {
+                cambiarColor(Verde_claro);
+                cout << "\n[SISTEMA]: Conductor encontrado!" << endl;
+                cout << "Asignado: " << asignado->getNombre() << " en camino." << endl;
+
+                asignado->setDisponibilidad(false);
+                asignado->setPasajero(pasajero);
+                filaSolicitudes.desencolar();
+
+                cambiarColor(Blanco);
+                mapaCiudad->imprimirRutas(id1, id2);
+                cambiarColor(Verde);
+                mapaCiudad->rutaOptima(id1, id2);
+
+                historialAcciones.apilar("Viaje iniciado: " + nombre + " asignado a " + asignado->getNombre());
+            }
+            else {
+                cambiarColor(Amarillo);
+                cout << "\n[SISTEMA]: No hay conductores disponibles en este momento." << endl;
+                cout << "Tu solicitud ha sido guardada en la fila de espera." << endl;
+
+                historialAcciones.apilar("Solicitud en cola de espera: " + nombre);
+            }
+
+            viajeIniciado = true;
+            break;
+        }
+
+        case 4:
+            cout << "\nEstado de la fila de solicitudes:" << endl;
+            filaSolicitudes.filtrarSolicitudes(
+                [](SolicitudViaje s) { return true; },
+                [](SolicitudViaje s) { cout << "Solicitud de " << s.idPasajero << " pendiente." << endl; }
+            );
+            break;
+
+        case 5:
+            if (this->viajeIniciado) mapaCiudad->rutasOrdenadasPorDistancia(id1, id2);
+            else cout << "No se ha iniciado un viaje." << endl;
+            break;
+
+        case 6:
+            cout << "\nHistorial de acciones:" << endl;
+            historialAcciones.recorrerHistorial([](string log) {
+                cout << "[LOG]: " << log << endl;
+                });
+            break;
+
+        case 7:
+            GestorArchivos<T>::guardarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+            GestorArchivos<T>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
+            GestorArchivos<T>::guardarConductores(registroConductores, "conductores.txt");
+            cout << "Copia de seguridad del sistema realizada exitosamente." << endl;
+            historialAcciones.apilar("Exportacion completa: Mapa, Pasajeros y Conductores.");
+            break;
+
+        case 8:
+            registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
+            registroPasajeros.limpiar();
+            registroConductores.recorrer([](Conductor<T>* c) { delete c; });
+            registroConductores.limpiar();
+            viajeIniciado = false;
+
+            GestorArchivos<T>::cargarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+            GestorArchivos<T>::cargarPasajeros(registroPasajeros, mapaCiudad, "pasajeros.txt");
+            GestorArchivos<T>::cargarConductores(registroConductores, mapaCiudad, "conductores.txt");
+            cout << "Restauracion del sistema completada." << endl;
+            historialAcciones.apilar("Importacion completa de datos desde disco.");
+            break;
+
+        case 0:
+            cambiarColor(Amarillo_claro);
+            cout << "Finalizando jornada... Guardando todos los cambios." << endl;
+            GestorArchivos<T>::guardarMapa(mapaCiudad, "intersecciones.txt", "calles.txt");
+            GestorArchivos<T>::guardarPasajeros(registroPasajeros, "pasajeros.txt");
+            GestorArchivos<T>::guardarConductores(registroConductores, "conductores.txt");
+            historialAcciones.apilar("Cierre de sistema: Todos los datos respaldados.");
+            cout << "Sistema cerrado correctamente." << endl;
+            break;
+
+        default:
+            cambiarColor(Rojo);
+            cout << endl << "Error. Ingrese una opcion valida." << endl;
+            break;
+        }
+
+        cambiarColor(Blanco);
+        cout << "Presione cualquier tecla para continuar." << endl;
+        _getch();
+        system("cls");
+    }
+
+    Conductor<T>* buscarConductorCercano(Interseccion<T>* origen) {
+        Conductor<T>* mejorOpcion = nullptr;
+        T distanciaMinima = -1;
+
+        registroConductores.recorrer([&](Conductor<T>* c) {
+            if (c->estaDisponible() && c->getPasajero() == nullptr) {
+                T dx = c->getInterseccion()->getX() - origen->getX();
+                T dy = c->getInterseccion()->getY() - origen->getY();
+                T dist = sqrt(pow(dx, 2) + pow(dy, 2));
+
+                if (distanciaMinima == -1 || dist < distanciaMinima) {
+                    distanciaMinima = dist;
+                    mejorOpcion = c;
+                }
+            }
+            });
+        return mejorOpcion;
+    }
+};
