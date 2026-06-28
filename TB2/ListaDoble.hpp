@@ -43,7 +43,11 @@ public:
         }
     }
 
-
+    void ordenarQuickSort(std::function<bool(T, T)> comparador) {
+        if (this->inicio != nullptr && this->inicio != this->fin) {
+            quickSortRecursivo(this->inicio, this->fin, comparador);
+        }
+    }
 
     bool estaVacio(void) { return this->cantidad == 0; }
 
@@ -201,4 +205,26 @@ private:
         return result;
     }
 
+    Nodo<T>* particion(Nodo<T>* bajo, Nodo<T>* alto, std::function<bool(T, T)> comparador) {
+        T pivote = alto->elemento;
+        Nodo<T>* i = bajo->anterior;
+
+        for (Nodo<T>* j = bajo; j != alto; j = j->siguiente) {
+            if (comparador(j->elemento, pivote)) {
+                i = (i == nullptr) ? bajo : i->siguiente;
+                std::swap(i->elemento, j->elemento);
+            }
+        }
+        i = (i == nullptr) ? bajo : i->siguiente;
+        std::swap(i->elemento, alto->elemento);
+        return i;
+    }
+
+    void quickSortRecursivo(Nodo<T>* bajo, Nodo<T>* alto, std::function<bool(T, T)> comparador) {
+        if (alto != nullptr && bajo != alto && bajo != alto->siguiente) {
+            Nodo<T>* p = particion(bajo, alto, comparador);
+            quickSortRecursivo(bajo, p->anterior, comparador);
+            quickSortRecursivo(p->siguiente, alto, comparador);
+        }
+    }
 };
