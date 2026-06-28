@@ -28,6 +28,7 @@
 #define Amarillo_claro 14
 #define Blanco_brillante 15
 
+
 template <typename T>
 class Controlador {
 private:
@@ -80,6 +81,7 @@ public:
             cout << "[6]: Mostrar historial de acciones" << endl;
             cout << "[7]: Respaldar infraestructura vial en disco" << endl;
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
+            cout << "[9]: Generar Dataset Masivo" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -243,7 +245,9 @@ public:
             cout << "Restauracion del sistema completada." << endl;
             historialAcciones.apilar("Importacion completa de datos desde disco.");
             break;
-
+        case 9:
+            generarDataset();
+            break;
         case 0:
             cambiarColor(Amarillo_claro);
             cout << "Finalizando jornada... Guardando todos los cambios." << endl;
@@ -284,4 +288,13 @@ public:
             });
         return mejorOpcion;
     }
+
+    void generarDataset() {
+        mapaCiudad->generarMapa(800, 600);
+
+        cambiarColor(Blanco);
+    }
 };
+
+
+
