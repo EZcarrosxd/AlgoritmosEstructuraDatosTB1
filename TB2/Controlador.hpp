@@ -63,7 +63,7 @@ public:
         cambiar(color);
     }
     void imprimirMenu(void) {
-        // Lambda para imprimir el menú principal
+        // Lambda para imprimir el men� principal
         auto imprimir = [=]() {
             System::Console::ForegroundColor = System::ConsoleColor::White;
             cout << endl << " /$$   /$$ /$$" << endl;
@@ -87,7 +87,7 @@ public:
             cout << "[7]: Respaldar infraestructura vial en disco" << endl;
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
             cout << "[9]: Generar Dataset Masivo" << endl;
-            cout << "[10]: Ordenar conductores alfabeticamente" << endl;
+            cout << "[10]: Mostrar tabla hash de viajes registrados" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -203,11 +203,11 @@ public:
                     idViaje,
                     nombre,                    
                     pasajero->getNombre(),    
-                    asignado->getNombre(),        
-                    asignado->getNombre(),       
-                    id1,                     
-                    id2,    
-                    ruta,    
+                    asignado->getNombre(),      
+                    asignado->getNombre(),      
+                    id1,                       
+                    id2,                         
+                    ruta,             
                     EstadoViaje::En_Curso
                 );
                 tablaViajes.registrarViaje(viaje);
@@ -296,29 +296,24 @@ public:
             historialAcciones.apilar("Importacion completa de datos desde disco.");
             break;
         case 9:
-            //Generar Dataset Masivo
             generarDataset();
             break;
         case 10:
-            cambiarColor(Blanco);
-            // QUICKSORT
-            cout << "   ->ORDENANDO CONDUCTORES ()" << endl;
-
-            registroConductores.ordenarQuickSort([](Conductor<T>* a, Conductor<T>* b) {
-                return a->getNombre() < b->getNombre();
-                });
-
-            cambiarColor(Verde_claro);
-            cout << "Conductores ordenados exitosamente." << endl;
-
-            cambiarColor(Blanco);
-            cout << "Lista actualizada:" << endl;
-            registroConductores.recorrer([](Conductor<T>* c) {
-                cout << "- " << c->getNombre() << endl;
-                });
-
-            historialAcciones.apilar("Conductores ordenados alfabeticamente con QuickSort.");
+        {
+            cout << "--- TABLA HASH DE VIAJES REGISTRADOS ---" << endl;
+            if (tablaViajes.totalViajes() == 0) {
+                cambiarColor(Amarillo);
+                cout << "No hay viajes registrados todavia." << endl;
+            }
+            else {
+                cambiarColor(Aguamarina_claro);
+                tablaViajes.imprimirTodos();
+                cambiarColor(Verde_claro);
+                cout << "Total de viajes registrados: " << tablaViajes.totalViajes() << endl;
+            }
+            historialAcciones.apilar("Se mostro la tabla hash de viajes registrados.");
             break;
+        }
         case 0:
             cambiarColor(Amarillo_claro);
             cout << "Finalizando jornada... Guardando todos los cambios." << endl;
@@ -363,50 +358,7 @@ public:
     }
 
     void generarDataset() {
-        srand(time(NULL));
         mapaCiudad->generarMapa(800, 600);
         cambiarColor(Blanco);
-
-        string nombres[] = { "Perez Juan", "Mendoza Paredes", "Luisa Arellano", "Mario Marquez", "Jorge Chavez", "Persona Existente"};
-        string modelos[] = { "Toyota Yaris", "Kia Rio", "Hyundai Accent", "Nissan Sentra", "Chevrolet Sail" };
-
-        
-
-        for (int i = 0; i < 100; i++) {
-            int _num = rand() % 800;
-            string _nombre = nombres[rand() % 5];
-            Vehiculo* v = new Vehiculo("PLAT-" + _nombre, modelos[rand()%6], "Gris", 2026, "Premium");
-            registroConductores.insertarFinal(new Conductor<T>(_nombre, mapaCiudad->buscarInterseccion(to_string(_num)), v));
-        }
-
-        
-
-        for (int i = 0; i < 50; i++) {
-            string id1 = to_string(rand() % 800);
-            string id2 = to_string(rand() % 800);
-
-            string nombre = "Ploobie";
-
-            Conductor<T>* asignado = buscarConductorCercano(mapaCiudad->buscarInterseccion(id1));
-            Pasajero<T>* pasajero = new Pasajero<T>(nombre, mapaCiudad->buscarInterseccion(id1));
-
-            contadorViajes++;
-            string idViaje = "V-" + to_string(contadorViajes);
-            string ruta = "[" + id1 + "] -> [" + id2 + "]";
-            Viaje viaje(
-                idViaje,
-                nombre,
-                pasajero->getNombre(),
-                asignado->getNombre(),
-                asignado->getNombre(),
-                id1,
-                id2,
-                ruta,
-                EstadoViaje::En_Curso
-            );
-            tablaViajes.registrarViaje(viaje);
-        }
     }
-
-
 };

@@ -12,13 +12,13 @@ enum class EstadoViaje {
 class Viaje {
 public:
     string idViaje;
-    string pasajero;       // nombre del pasajero
-    string idPasajero;     // identificador del pasajero
-    string conductor;      // nombre del conductor
-    string idConductor;    // identificador del conductor
-    string origen;         // interseccion de origen
-    string destino;        // interseccion de destino
-    string ruta;           // ruta tomada (secuencia de intersecciones)
+    string pasajero;    
+    string idPasajero;   
+    string conductor;    
+    string idConductor;  
+    string origen;       
+    string destino;       
+    string ruta;          
     EstadoViaje estado;
 
     Viaje()
