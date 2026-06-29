@@ -88,6 +88,7 @@ public:
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
             cout << "[9]: Generar Dataset Masivo" << endl;
             cout << "[10]: Mostrar tabla hash de viajes registrados" << endl;
+            cout << "[11]: Imprimir distancias de rutas" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -314,6 +315,8 @@ public:
             historialAcciones.apilar("Se mostro la tabla hash de viajes registrados.");
             break;
         }
+        case 11:
+            this->mapaCiudad->imprimirDistanciasRutas(this->id1, this->id2);
         case 0:
             cambiarColor(Amarillo_claro);
             cout << "Finalizando jornada... Guardando todos los cambios." << endl;

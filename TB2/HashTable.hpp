@@ -4,10 +4,6 @@
 #include "Viaje.h"
 using namespace std;
 
-// ─────────────────────────────────────────
-//  Nodo generico de la tabla hash
-//  Almacena una clave (string) y un valor de tipo T
-// ─────────────────────────────────────────
 template <typename T>
 struct NodoHash {
     string clave;
@@ -19,10 +15,6 @@ struct NodoHash {
     }
 };
 
-// ─────────────────────────────────────────
-//  Lista enlazada propia para el encadenamiento
-//  (manejo de colisiones por separate chaining)
-// ─────────────────────────────────────────
 template <typename T>
 struct ListaHash {
     NodoHash<T>* cabeza;
@@ -101,11 +93,6 @@ struct ListaHash {
     }
 };
 
-// ─────────────────────────────────────────
-//  Tabla Hash generica (templates)
-//  Clave: string  |  Valor: tipo T (por ejemplo Viaje)
-//  Resuelve colisiones con listas enlazadas propias
-// ─────────────────────────────────────────
 template <typename T>
 class HashTable {
 private:
@@ -199,10 +186,6 @@ public:
     }
 };
 
-// ─────────────────────────────────────────
-//  Especializacion de uso: tabla de viajes
-//  Clave = idViaje  |  Valor = Viaje
-// ─────────────────────────────────────────
 class TablaViajes {
 private:
     HashTable<Viaje> tabla;

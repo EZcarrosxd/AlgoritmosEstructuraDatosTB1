@@ -3,6 +3,7 @@
 #include "ListaDoble.hpp"
 #include "Intersecion.h"
 #include "Pila.h"
+#include "ArbolBinarioBusqueda.hpp"
 #include <map>
 #include <cmath>
 
@@ -195,10 +196,26 @@ public:
         while (actual != nullptr) {
             imprimirRuta(i++, actual->elemento);
             actual = actual->siguiente;
+
         }
 
         cout << "Total de rutas encontradas: " << todasLasRutas.getCantidad() << endl;
         liberarRutas(todasLasRutas);
+    }
+
+    void imprimirDistanciasRutas(string idOrigen, string idDestino) {
+        ListaDoble<Ruta> todasLasRutas;
+
+        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
+
+        Nodo<Ruta>* actual = todasLasRutas.getInicio();
+        ArbolBinario<T>* distancias = new ArbolBinario<T>();
+
+        while (actual != nullptr) {
+            distancias->insertarValor(actual->elemento.distanciaTotal);
+        }
+        distancias->imprimirInOrden();
+        delete distancias;
     }
 
     void rutaOptima(string idOrigen, string idDestino) {
