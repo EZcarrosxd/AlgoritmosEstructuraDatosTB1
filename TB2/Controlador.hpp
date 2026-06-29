@@ -319,11 +319,6 @@ public:
 
             historialAcciones.apilar("Conductores ordenados alfabeticamente con QuickSort.");
             break;
-            //Segundo Algoritmo de Ordenamiento
-        case 11:
-            cout << "   ->ORDENANDO PASAJEROS ()" << endl;
-
-            break;
         case 0:
             cambiarColor(Amarillo_claro);
             cout << "Finalizando jornada... Guardando todos los cambios." << endl;
