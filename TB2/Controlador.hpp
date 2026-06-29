@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <iostream>
 #include "Grafo.hpp"
 #include "ListaDoble.hpp"
@@ -8,6 +8,7 @@
 #include "Conductor.h"
 #include "SolicitudViaje .h"
 #include "GestorArchivos.hpp"
+#include "HashTable.hpp"
 #include <Windows.h>
 #include <conio.h>
 
@@ -33,24 +34,27 @@ template <typename T>
 class Controlador {
 private:
     Grafo<T>* mapaCiudad;
-	ListaDoble<Pasajero<T>*> registroPasajeros;
-	ListaDoble<Conductor<T>*> registroConductores;
-	Cola<SolicitudViaje> filaSolicitudes;
-	Pila<string> historialAcciones;
-	SolicitudViaje nuevaSolicitud;
+    ListaDoble<Pasajero<T>*> registroPasajeros;
+    ListaDoble<Conductor<T>*> registroConductores;
+    Cola<SolicitudViaje> filaSolicitudes;
+    Pila<string> historialAcciones;
+    TablaViajes tablaViajes;
+    int contadorViajes;
+    SolicitudViaje nuevaSolicitud;
     string nombre, id1, id2;
     int inter, calles, cond;
     Pasajero<T>* pasajero;
     Interseccion<T>* interOrigen;
     bool viajeIniciado;
 public:
-	Controlador() {
+    Controlador() {
         this->mapaCiudad = new Grafo<T>();
         this->viajeIniciado = false;
-	}
-	~Controlador() {
+        this->contadorViajes = 0;
+    }
+    ~Controlador() {
         delete this->mapaCiudad;
-	}
+    }
     void cambiarColor(int color) {
         HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
         auto cambiar = [=](int color) {
@@ -59,6 +63,7 @@ public:
         cambiar(color);
     }
     void imprimirMenu(void) {
+        // Lambda para imprimir el menú principal
         auto imprimir = [=]() {
             System::Console::ForegroundColor = System::ConsoleColor::White;
             cout << endl << " /$$   /$$ /$$" << endl;
@@ -76,7 +81,7 @@ public:
             cout << "[1]: Generar nuevo mapa" << endl;
             cout << "[2]: Mostrar mapa" << endl;
             cout << "[3]: Iniciar viaje" << endl;
-            cout << "[4]: Mostrar estado de viajes" << endl;
+            cout << "[4]: Buscar viaje por nombre de pasajero" << endl;
             cout << "[5]: Ordenar rutas por distancia" << endl;
             cout << "[6]: Mostrar historial de acciones" << endl;
             cout << "[7]: Respaldar infraestructura vial en disco" << endl;
@@ -190,6 +195,25 @@ public:
                 cambiarColor(Verde);
                 mapaCiudad->rutaOptima(id1, id2);
 
+                contadorViajes++;
+                string idViaje = "V-" + to_string(contadorViajes);
+                string ruta = "[" + id1 + "] -> [" + id2 + "]";
+                Viaje viaje(
+                    idViaje,
+                    nombre,                    
+                    pasajero->getNombre(),    
+                    asignado->getNombre(),        
+                    asignado->getNombre(),       
+                    id1,                     
+                    id2,    
+                    ruta,    
+                    EstadoViaje::En_Curso
+                );
+                tablaViajes.registrarViaje(viaje);
+
+                cambiarColor(Verde_claro);
+                cout << "\n[SISTEMA]: Viaje " << idViaje << " registrado en la tabla de viajes." << endl;
+
                 historialAcciones.apilar("Viaje iniciado: " + nombre + " asignado a " + asignado->getNombre());
             }
             else {
@@ -205,12 +229,31 @@ public:
         }
 
         case 4:
-            cout << "\nEstado de la fila de solicitudes:" << endl;
-            filaSolicitudes.filtrarSolicitudes(
-                [](SolicitudViaje s) { return true; },
-                [](SolicitudViaje s) { cout << "Solicitud de " << s.idPasajero << " pendiente." << endl; }
-            );
+        {
+            cout << "--- BUSCAR VIAJE POR NOMBRE DE PASAJERO ---" << endl;
+            if (tablaViajes.totalViajes() == 0) {
+                cambiarColor(Amarillo);
+                cout << "No hay viajes registrados todavia." << endl;
+                break;
+            }
+            string nombreBuscado;
+            cout << "Ingrese el nombre del pasajero: ";
+            cin >> nombreBuscado;
+
+            cout << "\nResultados para \"" << nombreBuscado << "\":" << endl;
+            int encontrados = tablaViajes.buscarPorPasajero(nombreBuscado);
+
+            if (encontrados == 0) {
+                cambiarColor(Rojo);
+                cout << "No se encontraron viajes para ese pasajero." << endl;
+            }
+            else {
+                cambiarColor(Verde_claro);
+                cout << "Total de viajes encontrados: " << encontrados << endl;
+            }
+            historialAcciones.apilar("Busqueda de viajes del pasajero: " + nombreBuscado);
             break;
+        }
 
         case 5:
             if (this->viajeIniciado) mapaCiudad->rutasOrdenadasPorDistancia(id1, id2);
@@ -219,9 +262,9 @@ public:
 
         case 6:
             cout << "\nHistorial de acciones:" << endl;
-            historialAcciones.recorrerHistorial([](string log) {
-                cout << "[LOG]: " << log << endl;
-                });
+            historialAcciones.recorrerHistorial(
+                // Lambda
+                [](string log) { cout << "[LOG]: " << log << endl; });
             break;
 
         case 7:
@@ -233,9 +276,15 @@ public:
             break;
 
         case 8:
-            registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
+            registroPasajeros.recorrer(
+                // Lambda
+                [](Pasajero<T>* p) { delete p; }
+            );
             registroPasajeros.limpiar();
-            registroConductores.recorrer([](Conductor<T>* c) { delete c; });
+            registroConductores.recorrer(
+                // Lambda
+                [](Conductor<T>* c) { delete c; }
+            );
             registroConductores.limpiar();
             viajeIniciado = false;
 
@@ -274,27 +323,25 @@ public:
         Conductor<T>* mejorOpcion = nullptr;
         T distanciaMinima = -1;
 
-        registroConductores.recorrer([&](Conductor<T>* c) {
-            if (c->estaDisponible() && c->getPasajero() == nullptr) {
-                T dx = c->getInterseccion()->getX() - origen->getX();
-                T dy = c->getInterseccion()->getY() - origen->getY();
-                T dist = sqrt(pow(dx, 2) + pow(dy, 2));
+        registroConductores.recorrer(
+            // Lambda
+            [&](Conductor<T>* c) {
+                if (c->estaDisponible() && c->getPasajero() == nullptr) {
+                    T dx = c->getInterseccion()->getX() - origen->getX();
+                    T dy = c->getInterseccion()->getY() - origen->getY();
+                    T dist = sqrt(pow(dx, 2) + pow(dy, 2));
 
-                if (distanciaMinima == -1 || dist < distanciaMinima) {
-                    distanciaMinima = dist;
-                    mejorOpcion = c;
+                    if (distanciaMinima == -1 || dist < distanciaMinima) {
+                        distanciaMinima = dist;
+                        mejorOpcion = c;
+                    }
                 }
-            }
             });
         return mejorOpcion;
     }
 
     void generarDataset() {
         mapaCiudad->generarMapa(800, 600);
-
         cambiarColor(Blanco);
     }
 };
-
-
-

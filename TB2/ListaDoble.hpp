@@ -88,7 +88,7 @@ public:
         return nullptr;
     }
 
-
+    // Función recursiva
     void mostrarRecursivo(Nodo<T>* actual) {
         if (actual == nullptr) {
             std::cout << "nullptr" << std::endl;
@@ -158,20 +158,18 @@ public:
         this->cantidad = 0;
     }
 private:
-    // *******************HECHO CON IA****************************
+    // Función recursiva MergeSort
     Nodo<T>* mergeSortRec(Nodo<T>* head, std::function<bool(T, T)> comp) {
         if (!head || !head->siguiente) return head;
 
-        // 1. Dividir la lista en dos mitades (Estrategia Slow/Fast)
         Nodo<T>* middle = obtenerMitad(head);
         Nodo<T>* nextToMiddle = middle->siguiente;
         middle->siguiente = nullptr;
 
-        // 2. Ordenar cada mitad recursivamente
+        // Llamada recursiva para cada mitad
         Nodo<T>* left = mergeSortRec(head, comp);
         Nodo<T>* right = mergeSortRec(nextToMiddle, comp);
 
-        // 3. Mezclar las mitades ordenadas
         return mezclar(left, right, comp);
     }
 
@@ -185,11 +183,13 @@ private:
         return slow;
     }
 
+    // Función recursiva
     Nodo<T>* mezclar(Nodo<T>* a, Nodo<T>* b, std::function<bool(T, T)> comp) {
         if (!a) return b;
         if (!b) return a;
 
         Nodo<T>* result = nullptr;
+        // Llamada recursiva para juntar los nodos
         if (comp(a->elemento, b->elemento)) {
             result = a;
             result->siguiente = mezclar(a->siguiente, b, comp);

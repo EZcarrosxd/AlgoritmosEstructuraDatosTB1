@@ -1,5 +1,5 @@
-Juan Perez 5
-Carlos Mendoza 15
-Luis Rodriguez 23
-Miguel Garcia 21
-Jorge Chavez 25
+Juan Perez 1
+Carlos Mendoza 1
+Luis Rodriguez 4
+Miguel Garcia 6
+Jorge Chavez 2

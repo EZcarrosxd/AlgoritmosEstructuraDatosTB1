@@ -18,6 +18,7 @@ private:
     NodoCola<T>* final;
     int cantidad;
 
+    // Función recursiva
     void imprimirRecursivoAux(NodoCola<T>* actual) {
         if (actual == nullptr) return;
         std::cout << " -> [Solicitud] ";

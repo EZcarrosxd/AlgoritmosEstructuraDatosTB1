@@ -19,6 +19,7 @@ private:
         Ruta() : distanciaTotal(0), camino(nullptr) {}
     };
 
+    // Función recursiva
     void dfsRecolectar(Interseccion<T>* actual, Interseccion<T>* destino,
         map<Interseccion<T>*, bool>& visitados, Pila<pair<Interseccion<T>*, Calle<T>>>& pilaRuta,
         T distanciaAcumulada, ListaDoble<Ruta>& todasLasRutas) {
@@ -50,6 +51,7 @@ private:
             if (vecino != nullptr && !visitados[vecino]) {
                 pilaRuta.apilar({ vecino, calle });
 
+                // Llamada recursiva a la función para acumular las distancias
                 dfsRecolectar(vecino, destino, visitados, pilaRuta,
                     distanciaAcumulada + calle.getDistanciaMetros(),
                     todasLasRutas);

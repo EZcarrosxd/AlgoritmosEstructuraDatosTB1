@@ -92,5 +92,8 @@
     <ClInclude Include="Controlador.hpp">
       <Filter>Archivos de encabezado\Controlador</Filter>
     </ClInclude>
+    <ClInclude Include="HashTable.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

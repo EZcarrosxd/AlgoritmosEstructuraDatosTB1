@@ -124,6 +124,7 @@
     <ClInclude Include="Entidad.h" />
     <ClInclude Include="GestorArchivos.hpp" />
     <ClInclude Include="Grafo.hpp" />
+    <ClInclude Include="HashTable.hpp" />
     <ClInclude Include="Intersecion.h" />
     <ClInclude Include="ListaDoble.hpp" />
     <ClInclude Include="ListaEnlazada.hpp" />
