@@ -87,6 +87,7 @@ public:
             cout << "[7]: Respaldar infraestructura vial en disco" << endl;
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
             cout << "[9]: Generar Dataset Masivo" << endl;
+            cout << "[10]: Ordenar conductores alfabeticamente" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -296,6 +297,26 @@ public:
             break;
         case 9:
             generarDataset();
+            break;
+        case 10:
+            cambiarColor(Blanco);
+            // QUICKSORT
+            cout << "   ->ORDENANDO CONDUCTORES ()" << endl;
+
+            registroConductores.ordenarQuickSort([](Conductor<T>* a, Conductor<T>* b) {
+                return a->getNombre() < b->getNombre();
+                });
+
+            cambiarColor(Verde_claro);
+            cout << "Conductores ordenados exitosamente." << endl;
+
+            cambiarColor(Blanco);
+            cout << "Lista actualizada:" << endl;
+            registroConductores.recorrer([](Conductor<T>* c) {
+                cout << "- " << c->getNombre() << endl;
+                });
+
+            historialAcciones.apilar("Conductores ordenados alfabeticamente con QuickSort.");
             break;
         case 0:
             cambiarColor(Amarillo_claro);
