@@ -362,7 +362,41 @@ public:
     }
 
     void generarDataset() {
+        srand(time(NULL));
         mapaCiudad->generarMapa(800, 600);
         cambiarColor(Blanco);
+
+        Vehiculo* v = new Vehiculo("PLAT-", "AMONG", "Gris", 2026, "Premium");
+
+        for (int i = 0; i < 100; i++) {
+            int _num = rand() % 800;
+            registroConductores.insertarFinal(new Conductor<T>("Ploobie", mapaCiudad->buscarInterseccion(to_string(_num)) , v));
+        }
+
+        for (int i = 0; i < 50; i++) {
+            string id1 = to_string(rand() % 800);
+            string id2 = to_string(rand() % 800);
+
+            string nombre = "Ploobie";
+
+            Conductor<T>* asignado = buscarConductorCercano(mapaCiudad->buscarInterseccion(id1));
+            Pasajero<T>* pasajero = new Pasajero<T>(nombre, mapaCiudad->buscarInterseccion(id1));
+
+            contadorViajes++;
+            string idViaje = "V-" + to_string(contadorViajes);
+            string ruta = "[" + id1 + "] -> [" + id2 + "]";
+            Viaje viaje(
+                idViaje,
+                nombre,
+                pasajero->getNombre(),
+                asignado->getNombre(),
+                asignado->getNombre(),
+                id1,
+                id2,
+                ruta,
+                EstadoViaje::En_Curso
+            );
+            tablaViajes.registrarViaje(viaje);
+        }
     }
 };
