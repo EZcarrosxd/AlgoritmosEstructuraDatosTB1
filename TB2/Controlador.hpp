@@ -296,6 +296,7 @@ public:
             historialAcciones.apilar("Importacion completa de datos desde disco.");
             break;
         case 9:
+            //Generar Dataset Masivo
             generarDataset();
             break;
         case 10:
@@ -317,6 +318,11 @@ public:
                 });
 
             historialAcciones.apilar("Conductores ordenados alfabeticamente con QuickSort.");
+            break;
+            //Segundo Algoritmo de Ordenamiento
+        case 11:
+            cout << "   ->ORDENANDO PASAJEROS ()" << endl;
+
             break;
         case 0:
             cambiarColor(Amarillo_claro);
@@ -399,4 +405,6 @@ public:
             tablaViajes.registrarViaje(viaje);
         }
     }
+
+
 };
