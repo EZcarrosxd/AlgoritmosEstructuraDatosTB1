@@ -367,12 +367,19 @@ public:
         mapaCiudad->generarMapa(800, 600);
         cambiarColor(Blanco);
 
-        Vehiculo* v = new Vehiculo("PLAT-", "AMONG", "Gris", 2026, "Premium");
+        string nombres[] = { "Perez Juan", "Mendoza Paredes", "Luisa Arellano", "Mario Marquez", "Jorge Chavez", "Persona Existente"};
+        string modelos[] = { "Toyota Yaris", "Kia Rio", "Hyundai Accent", "Nissan Sentra", "Chevrolet Sail" };
+
+        
 
         for (int i = 0; i < 100; i++) {
             int _num = rand() % 800;
-            registroConductores.insertarFinal(new Conductor<T>("Ploobie", mapaCiudad->buscarInterseccion(to_string(_num)) , v));
+            string _nombre = nombres[rand() % 5];
+            Vehiculo* v = new Vehiculo("PLAT-" + _nombre, modelos[rand()%6], "Gris", 2026, "Premium");
+            registroConductores.insertarFinal(new Conductor<T>(_nombre, mapaCiudad->buscarInterseccion(to_string(_num)), v));
         }
+
+        
 
         for (int i = 0; i < 50; i++) {
             string id1 = to_string(rand() % 800);
