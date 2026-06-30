@@ -4,6 +4,7 @@
 #include "Intersecion.h"
 #include "Pila.h"
 #include "ArbolBinarioBusqueda.hpp"
+#include "MatrizAdyacencia.hpp"
 #include <map>
 #include <cmath>
 
@@ -154,6 +155,37 @@ public:
             elemento.second->imprimirElementos();
             cout << endl;
         }
+    }
+
+    // Construye la matriz de adyacencia a partir del grafo y la imprime.
+    // Cada calle conecta dos intersecciones de forma bidireccional.
+    void imprimirMatrizAdyacencia(void) {
+        if (this->mapaGrafo.empty()) {
+            cout << "El mapa esta vacio. Genere un mapa primero." << endl;
+            return;
+        }
+
+        // 1) Recolectar los nombres (ids) de todas las intersecciones
+        vector<string> nombres;
+        for (auto elemento : this->mapaGrafo) {
+            nombres.push_back(elemento.first->getId());
+        }
+
+        // 2) Crear la matriz de adyacencia con esos nodos
+        MatrizAdyacencia matriz(nombres);
+
+        // 3) Recorrer las calles de cada interseccion y marcar las conexiones
+        for (auto elemento : this->mapaGrafo) {
+            ListaEnlazadaCalles<T>* calles = elemento.second;
+            NodoCalle<T>* actual = calles->getHead();
+            while (actual != nullptr) {
+                string origen = actual->valor.getIdInterseccionOrigen();
+                string destino = actual->valor.getIdInterseccionDestino();
+                matriz.agregarConexion(origen, destino); // bidireccional
+                actual = actual->siguiente;
+            }
+        }
+        matriz.Imprimir();
     }
 
     void generarMapa(int intersecciones, int calles) {

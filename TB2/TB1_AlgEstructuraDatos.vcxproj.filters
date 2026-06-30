@@ -98,5 +98,8 @@
     <ClInclude Include="ArbolBinarioBusqueda.hpp">
       <Filter>Archivos de encabezado\Estructuras de datos</Filter>
     </ClInclude>
+    <ClInclude Include="MatrizAdyacencia.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -89,6 +89,7 @@ public:
             cout << "[9]: Generar Dataset Masivo" << endl;
             cout << "[10]: Mostrar tabla hash de viajes registrados" << endl;
             cout << "[11]: Mostrar distancias de rutas ordenadas (Arbol Binario - in order)" << endl;
+            cout << "[12]: Mostrar matriz de adyacencia de intersecciones" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -316,9 +317,9 @@ public:
             break;
         }
         case 11:
-            cout << "Distancias de rutas en Arbol Binario (In-Order):" << endl;
+            cout << "Distancias de rutas en Arbol Binario (In-Orden): " << endl;
             if (this->viajeIniciado) {
-                cambiarColor(Aguamarina_claro);
+                cambiarColor(Verde_claro);
                 mapaCiudad->distanciasEnArbol(id1, id2);
                 historialAcciones.apilar("Se mostraron las distancias de rutas ordenadas (Arbol Binario).");
             }
@@ -326,6 +327,12 @@ public:
                 cambiarColor(Amarillo);
                 cout << "No se ha iniciado un viaje. Inicie un viaje (opcion 3) para definir origen y destino." << endl;
             }
+            break;
+        case 12:
+            cout << "Matriz de Adyacencia de Intersecciones: " << endl;
+            cambiarColor(Rojo_claro);
+            mapaCiudad->imprimirMatrizAdyacencia();
+            historialAcciones.apilar("Se mostro la matriz de adyacencia de intersecciones.");
             break;
         case 0:
             cambiarColor(Amarillo_claro);

@@ -129,6 +129,7 @@
     <ClInclude Include="Intersecion.h" />
     <ClInclude Include="ListaDoble.hpp" />
     <ClInclude Include="ListaEnlazada.hpp" />
+    <ClInclude Include="MatrizAdyacencia.hpp" />
     <ClInclude Include="Pasajero.h" />
     <ClInclude Include="Pila.h" />
     <ClInclude Include="SolicitudViaje .h" />
