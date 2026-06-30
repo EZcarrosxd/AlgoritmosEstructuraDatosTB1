@@ -88,7 +88,7 @@ public:
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
             cout << "[9]: Generar Dataset Masivo" << endl;
             cout << "[10]: Mostrar tabla hash de viajes registrados" << endl;
-            cout << "[11]: Imprimir distancias de rutas" << endl;
+            cout << "[11]: Mostrar distancias de rutas ordenadas (Arbol Binario - in order)" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -202,13 +202,13 @@ public:
                 string ruta = "[" + id1 + "] -> [" + id2 + "]";
                 Viaje viaje(
                     idViaje,
-                    nombre,                    
-                    pasajero->getNombre(),    
-                    asignado->getNombre(),      
-                    asignado->getNombre(),      
-                    id1,                       
-                    id2,                         
-                    ruta,             
+                    nombre,                       // nombre del pasajero
+                    pasajero->getNombre(),        // id del pasajero
+                    asignado->getNombre(),        // nombre del conductor
+                    asignado->getNombre(),        // id del conductor
+                    id1,                          // origen
+                    id2,                          // destino
+                    ruta,                         // ruta
                     EstadoViaje::En_Curso
                 );
                 tablaViajes.registrarViaje(viaje);
@@ -316,7 +316,17 @@ public:
             break;
         }
         case 11:
-            this->mapaCiudad->imprimirDistanciasRutas(this->id1, this->id2);
+            cout << "Distancias de rutas en Arbol Binario (In-Order):" << endl;
+            if (this->viajeIniciado) {
+                cambiarColor(Aguamarina_claro);
+                mapaCiudad->distanciasEnArbol(id1, id2);
+                historialAcciones.apilar("Se mostraron las distancias de rutas ordenadas (Arbol Binario).");
+            }
+            else {
+                cambiarColor(Amarillo);
+                cout << "No se ha iniciado un viaje. Inicie un viaje (opcion 3) para definir origen y destino." << endl;
+            }
+            break;
         case 0:
             cambiarColor(Amarillo_claro);
             cout << "Finalizando jornada... Guardando todos los cambios." << endl;

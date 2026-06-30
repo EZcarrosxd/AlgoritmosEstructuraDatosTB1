@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 using namespace std;
 
@@ -8,7 +9,7 @@ public:
     NodoArbol<T>* derecha;
     NodoArbol<T>* izquierda;
 
-    NodoArbol(int v) : valor(v), derecha(nullptr), izquierda(nullptr) {};
+    NodoArbol(T v) : valor(v), derecha(nullptr), izquierda(nullptr) {};
 };
 
 template <typename T>
@@ -54,22 +55,22 @@ public:
     ~ArbolBinario() {
         DestruirArbol(this->raiz);
     }
-    void insertarValor(int valor) {
+    void insertarValor(T valor) {
         insertar(this->raiz, valor);
     }
     void imprimirInOrden(void) {
         inOrden(this->raiz);
     }
-    void buscarValor(int valor) {
+    void buscarValor(T valor) {
         if (buscar(this->raiz, valor)) cout << valor << " pertenece al arbol\n";
         else cout << valor << " no pertenece al arbol\n";
     }
-    int getMaximo(void) {
+    T getMaximo(void) {
         NodoArbol<T>* actual = this->raiz;
         while (actual->derecha) actual = actual->derecha;
         return actual->valor;
     }
-    int getMinimo(void) {
+    T getMinimo(void) {
         NodoArbol<T>* actual = this->raiz;
         while (actual->izquierda) actual = actual->izquierda;
         return actual->valor;

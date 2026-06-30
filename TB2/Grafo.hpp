@@ -196,26 +196,10 @@ public:
         while (actual != nullptr) {
             imprimirRuta(i++, actual->elemento);
             actual = actual->siguiente;
-
         }
 
         cout << "Total de rutas encontradas: " << todasLasRutas.getCantidad() << endl;
         liberarRutas(todasLasRutas);
-    }
-
-    void imprimirDistanciasRutas(string idOrigen, string idDestino) {
-        ListaDoble<Ruta> todasLasRutas;
-
-        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
-
-        Nodo<Ruta>* actual = todasLasRutas.getInicio();
-        ArbolBinario<T>* distancias = new ArbolBinario<T>();
-
-        while (actual != nullptr) {
-            distancias->insertarValor(actual->elemento.distanciaTotal);
-        }
-        distancias->imprimirInOrden();
-        delete distancias;
     }
 
     void rutaOptima(string idOrigen, string idDestino) {
@@ -263,6 +247,32 @@ public:
 
     map<Interseccion<T>*, ListaEnlazadaCalles<T>*>& getMapaGrafo() {
         return this->mapaGrafo;
+    }
+
+    // Almacena las distancias de todas las rutas entre origen y destino
+    // en un Arbol Binario de Busqueda y las imprime de forma ordenada (in-order).
+    void distanciasEnArbol(string idOrigen, string idDestino) {
+        ListaDoble<Ruta> todasLasRutas;
+        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
+
+        ArbolBinario<T> arbolDistancias;
+
+        int total = 0;
+        Nodo<Ruta>* actual = todasLasRutas.getInicio();
+        while (actual != nullptr) {
+            arbolDistancias.insertarValor(actual->elemento.distanciaTotal);
+            total++;
+            actual = actual->siguiente;
+        }
+
+        cout << "=== Distancias de las rutas de [" << idOrigen << "] a ["
+            << idDestino << "] almacenadas en el Arbol Binario ===" << endl;
+        cout << "Recorrido in-order (distancias ordenadas de menor a mayor, en metros):" << endl;
+        arbolDistancias.imprimirInOrden();
+        cout << endl;
+        cout << "Total de rutas encontradas: " << total << endl;
+
+        liberarRutas(todasLasRutas);
     }
 
     void limpiarMapa() {
