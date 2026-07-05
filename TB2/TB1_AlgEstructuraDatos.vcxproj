@@ -127,6 +127,7 @@
     <ClInclude Include="Grafo.hpp" />
     <ClInclude Include="HashTable.hpp" />
     <ClInclude Include="Intersecion.h" />
+    <ClInclude Include="ListaAdyacencia.hpp" />
     <ClInclude Include="ListaDoble.hpp" />
     <ClInclude Include="ListaEnlazada.hpp" />
     <ClInclude Include="MatrizAdyacencia.hpp" />

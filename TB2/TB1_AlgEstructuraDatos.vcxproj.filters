@@ -101,5 +101,8 @@
     <ClInclude Include="MatrizAdyacencia.hpp">
       <Filter>Archivos de encabezado\Estructuras de datos</Filter>
     </ClInclude>
+    <ClInclude Include="ListaAdyacencia.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

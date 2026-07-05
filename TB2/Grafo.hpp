@@ -5,6 +5,7 @@
 #include "Pila.h"
 #include "ArbolBinarioBusqueda.hpp"
 #include "MatrizAdyacencia.hpp"
+#include "ListaAdyacencia.hpp"
 #include <map>
 #include <cmath>
 
@@ -186,6 +187,45 @@ public:
             }
         }
         matriz.Imprimir();
+    }
+
+    // Construye la lista de adyacencia a partir del grafo y la imprime.
+    // Cada calle conecta dos intersecciones de forma bidireccional.
+    void imprimirListaAdyacencia(void) {
+        if (this->mapaGrafo.empty()) {
+            cout << "El mapa esta vacio. Genere un mapa primero." << endl;
+            return;
+        }
+
+        // 1) Recolectar los nombres (ids) de todas las intersecciones
+        vector<string> nombres;
+        for (auto elemento : this->mapaGrafo) {
+            nombres.push_back(elemento.first->getId());
+        }
+
+        // 2) Crear la lista de adyacencia con esos nodos
+        ListaAdyacencia lista(nombres);
+
+        // 3) Recorrer las calles de cada interseccion y conectar los nodos.
+        // Cada calle aparece en la lista de sus dos intersecciones (origen y destino),
+        // por lo que se lleva un registro de las calles ya procesadas para no
+        // duplicar la arista en la lista de adyacencia.
+        map<string, bool> calleProcesada;
+        for (auto elemento : this->mapaGrafo) {
+            ListaEnlazadaCalles<T>* calles = elemento.second;
+            NodoCalle<T>* actual = calles->getHead();
+            while (actual != nullptr) {
+                string idCalle = actual->valor.getId();
+                if (!calleProcesada[idCalle]) {
+                    string origen = actual->valor.getIdInterseccionOrigen();
+                    string destino = actual->valor.getIdInterseccionDestino();
+                    lista.agregarArista(origen, destino); // bidireccional
+                    calleProcesada[idCalle] = true;
+                }
+                actual = actual->siguiente;
+            }
+        }
+        lista.Imprimir();
     }
 
     void generarMapa(int intersecciones, int calles) {

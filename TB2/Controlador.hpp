@@ -89,7 +89,7 @@ public:
             cout << "[9]: Generar Dataset Masivo" << endl;
             cout << "[10]: Mostrar tabla hash de viajes registrados" << endl;
             cout << "[11]: Mostrar distancias de rutas ordenadas (Arbol Binario - in order)" << endl;
-            cout << "[12]: Mostrar matriz de adyacencia de intersecciones" << endl;
+            cout << "[12]: Mostrar matriz y lista de adyacencia de intersecciones" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -332,7 +332,11 @@ public:
             cout << "Matriz de Adyacencia de Intersecciones: " << endl;
             cambiarColor(Rojo_claro);
             mapaCiudad->imprimirMatrizAdyacencia();
-            historialAcciones.apilar("Se mostro la matriz de adyacencia de intersecciones.");
+            cambiarColor(Blanco);
+            cout << "Lista de Adyacencia de Intersecciones: " << endl;
+            cambiarColor(Rojo_claro);
+            mapaCiudad->imprimirListaAdyacencia();
+            historialAcciones.apilar("Se mostro la matriz y la lista de adyacencia de intersecciones.");
             break;
         case 0:
             cambiarColor(Amarillo_claro);
