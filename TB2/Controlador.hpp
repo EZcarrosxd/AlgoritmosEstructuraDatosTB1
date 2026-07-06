@@ -82,7 +82,7 @@ public:
             cout << "[2]: Mostrar mapa" << endl;
             cout << "[3]: Iniciar viaje" << endl;
             cout << "[4]: Buscar viaje por nombre de pasajero" << endl;
-            cout << "[5]: Ordenar rutas por distancia" << endl;
+            cout << "[5]: Ordenar rutas por distancia (Merge Sort)" << endl;
             cout << "[6]: Mostrar historial de acciones" << endl;
             cout << "[7]: Respaldar infraestructura vial en disco" << endl;
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
@@ -90,6 +90,8 @@ public:
             cout << "[10]: Mostrar tabla hash de viajes registrados" << endl;
             cout << "[11]: Mostrar distancias de rutas ordenadas (Arbol Binario - in order)" << endl;
             cout << "[12]: Mostrar matriz y lista de adyacencia de intersecciones" << endl;
+            cout << "[13]: Ordenar rutas por distancia (Shell Sort)" << endl;
+            cout << "[14]: Ordenar rutas por distancia (Quick Sort)" << endl;
             cout << "[0]: Salir" << endl;
             System::Console::ForegroundColor = System::ConsoleColor::Red;
             cout << "Ingrese una opcion: ";
@@ -338,6 +340,24 @@ public:
             mapaCiudad->imprimirListaAdyacencia();
             historialAcciones.apilar("Se mostro la matriz y la lista de adyacencia de intersecciones.");
             break;
+        case 13:
+            if (this->viajeIniciado) {
+                mapaCiudad->rutasOrdenadasPorDistanciaShellSort(id1, id2);
+                historialAcciones.apilar("Se ordenaron las rutas por distancia usando Shell Sort.");
+            }
+            else {
+                cout << "No se ha iniciado un viaje." << endl;
+            }
+            break;
+        case 14:
+            if (this->viajeIniciado) {
+                mapaCiudad->rutasOrdenadasPorDistanciaQuickSort(id1, id2);
+                historialAcciones.apilar("Se ordenaron las rutas por distancia usando Quick Sort.");
+            }
+            else {
+                cout << "No se ha iniciado un viaje." << endl;
+            }
+            break;
         case 0:
             cambiarColor(Amarillo_claro);
             cout << "Finalizando jornada... Guardando todos los cambios." << endl;
@@ -382,7 +402,26 @@ public:
     }
 
     void generarDataset() {
-        mapaCiudad->generarMapa(800, 600);
+        mapaCiudad->generarMapa(50, 100);
+        registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
+        registroPasajeros.limpiar();
+        registroConductores.recorrer([](Conductor<T>* c) { delete c; });
+        registroConductores.limpiar();
+
+
+        string nombres[] = { "Juan Perez", "Carlos Mendoza", "Luis Rodriguez", "Miguel Garcia", "Jorge Chavez" };
+        string modelos[] = { "Toyota Yaris", "Kia Rio", "Hyundai Accent", "Nissan Sentra", "Chevrolet Sail" };
+
+        for (int i = 0; i < 5; i++) {
+            string idInter = to_string((rand() % inter) + 1);
+            Interseccion<T>* punto = mapaCiudad->buscarInterseccion(idInter);
+
+            if (punto != nullptr) {
+                Vehiculo* v = new Vehiculo("PLAT-" + nombres[i], modelos[i], "Gris", 2026, "Premium");
+                Conductor<T>* cond = new Conductor<T>(nombres[i], punto, v);
+                registroConductores.insertarFinal(cond);
+            }
+        }
         cambiarColor(Blanco);
     }
 };

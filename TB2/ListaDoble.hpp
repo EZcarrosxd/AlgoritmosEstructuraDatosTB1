@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <iostream>
 #include <functional>
 
@@ -49,6 +49,33 @@ public:
         }
     }
 
+    // Algoritmo Shell Sort adaptado a una lista doblemente enlazada.
+    void ordenarShellSort(std::function<bool(T, T)> comparador) {
+        if (this->cantidad <= 1) return;
+
+        for (int gap = this->cantidad / 2; gap > 0; gap /= 2) {
+            // Recorremos la lista comenzando desde el nodo ubicado en la posicion "gap"
+            Nodo<T>* i = obtenerNodoEn(gap);
+
+            while (i != nullptr) {
+                Nodo<T>* siguienteIteracion = i->siguiente;
+                Nodo<T>* j = i;
+                Nodo<T>* jMenosGap = retrocederNodo(j, gap);
+                T temp = j->elemento;
+
+                // Insercion
+                while (jMenosGap != nullptr && comparador(temp, jMenosGap->elemento)) {
+                    j->elemento = jMenosGap->elemento;
+                    j = jMenosGap;
+                    jMenosGap = retrocederNodo(j, gap);
+                }
+                j->elemento = temp;
+
+                i = siguienteIteracion;
+            }
+        }
+    }
+
     bool estaVacio(void) { return this->cantidad == 0; }
 
     void insertarFinal(T v) {
@@ -92,7 +119,7 @@ public:
         return nullptr;
     }
 
-    // Función recursiva
+    // FunciÃ³n recursiva
     void mostrarRecursivo(Nodo<T>* actual) {
         if (actual == nullptr) {
             std::cout << "nullptr" << std::endl;
@@ -162,7 +189,7 @@ public:
         this->cantidad = 0;
     }
 private:
-    // Función recursiva MergeSort
+    // FunciÃ³n recursiva Ordenamiento MergeSort
     Nodo<T>* mergeSortRec(Nodo<T>* head, std::function<bool(T, T)> comp) {
         if (!head || !head->siguiente) return head;
 
@@ -187,7 +214,7 @@ private:
         return slow;
     }
 
-    // Función recursiva
+    // FunciÃ³n recursiva
     Nodo<T>* mezclar(Nodo<T>* a, Nodo<T>* b, std::function<bool(T, T)> comp) {
         if (!a) return b;
         if (!b) return a;
@@ -205,6 +232,26 @@ private:
         return result;
     }
 
+    // Devuelve el nodo ubicado en la posicion "pos" (0-indexado) o nullptr si no existe.
+    Nodo<T>* obtenerNodoEn(int pos) {
+        Nodo<T>* aux = this->inicio;
+        int i = 0;
+        while (aux != nullptr && i < pos) {
+            aux = aux->siguiente;
+            i++;
+        }
+        return aux;
+    }
+
+    // Retrocede "pasos" nodos desde "nodo" utilizando el puntero "anterior".
+    Nodo<T>* retrocederNodo(Nodo<T>* nodo, int pasos) {
+        Nodo<T>* aux = nodo;
+        for (int i = 0; i < pasos && aux != nullptr; i++) {
+            aux = aux->anterior;
+        }
+        return aux;
+    }
+
     Nodo<T>* particion(Nodo<T>* bajo, Nodo<T>* alto, std::function<bool(T, T)> comparador) {
         T pivote = alto->elemento;
         Nodo<T>* i = bajo->anterior;
@@ -220,6 +267,7 @@ private:
         return i;
     }
 
+    // Ordenamiento Quick Sort
     void quickSortRecursivo(Nodo<T>* bajo, Nodo<T>* alto, std::function<bool(T, T)> comparador) {
         if (alto != nullptr && bajo != alto && bajo != alto->siguiente) {
             Nodo<T>* p = particion(bajo, alto, comparador);

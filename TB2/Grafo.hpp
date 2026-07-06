@@ -317,6 +317,54 @@ public:
         liberarRutas(todasLasRutas);
     }
 
+    // Igual que rutasOrdenadasPorDistancia, pero utilizando el algoritmo Shell Sort
+    // para ordenar las rutas encontradas segun su distancia total.
+    void rutasOrdenadasPorDistanciaShellSort(string idOrigen, string idDestino) {
+        ListaDoble<Ruta> todasLasRutas;
+        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
+
+        todasLasRutas.ordenarShellSort([](Ruta a, Ruta b) {
+            return a.distanciaTotal <= b.distanciaTotal;
+            });
+
+        cout << "=== Rutas de [" << idOrigen << "] a [" << idDestino
+            << "] ordenadas por distancia (Shell Sort) ===" << endl;
+
+        Nodo<Ruta>* actual = todasLasRutas.getInicio();
+        int i = 1;
+        while (actual != nullptr) {
+            imprimirRuta(i++, actual->elemento);
+            actual = actual->siguiente;
+        }
+
+        cout << "Total de rutas encontradas: " << todasLasRutas.getCantidad() << endl;
+        liberarRutas(todasLasRutas);
+    }
+
+    // Igual que rutasOrdenadasPorDistancia, pero utilizando el algoritmo Quick Sort
+    // (ya implementado en ListaDoble) para ordenar las rutas encontradas segun su distancia total.
+    void rutasOrdenadasPorDistanciaQuickSort(string idOrigen, string idDestino) {
+        ListaDoble<Ruta> todasLasRutas;
+        if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
+
+        todasLasRutas.ordenarQuickSort([](Ruta a, Ruta b) {
+            return a.distanciaTotal <= b.distanciaTotal;
+            });
+
+        cout << "=== Rutas de [" << idOrigen << "] a [" << idDestino
+            << "] ordenadas por distancia (Quick Sort) ===" << endl;
+
+        Nodo<Ruta>* actual = todasLasRutas.getInicio();
+        int i = 1;
+        while (actual != nullptr) {
+            imprimirRuta(i++, actual->elemento);
+            actual = actual->siguiente;
+        }
+
+        cout << "Total de rutas encontradas: " << todasLasRutas.getCantidad() << endl;
+        liberarRutas(todasLasRutas);
+    }
+
     map<Interseccion<T>*, ListaEnlazadaCalles<T>*>& getMapaGrafo() {
         return this->mapaGrafo;
     }
