@@ -100,13 +100,16 @@ private:
     int cantidad;            // numero de elementos almacenados
     ListaHash<T>* tabla;     // arreglo dinamico de listas enlazadas
 
-    // polynomial rolling hash, potencia de 31
-    // "J" * 31^3 + "o" * 31^2 + "s" * 31^1 + "e" * 31^0
+    // Función hash: a cada caracter se multiplica su valor ascii por su posición
+    // Luego se suman todos los resultados y se hace el módulo con el tamaño del
+    // HashTable para obtener el hash
     int hash(const string& clave) const {
-        unsigned long h = 0;
-        for (char c : clave)
-            h = h * 31 + c;
-        return h % tam;
+        unsigned long long suma = 0;
+        for (int i = 0; i < clave.size(); i++) {
+            char c = clave[i];
+            suma += c * (i + 1);
+        }
+        return suma % tam;
     }
 
 public:
