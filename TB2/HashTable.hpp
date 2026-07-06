@@ -233,6 +233,7 @@ public:
 
     void imprimirTodos() {
         cout << "\n========= VIAJES REGISTRADOS =========\n";
+        // Lambda 15: Imprimir viajes
         tabla.recorrer([](const string& clave, const Viaje& v) {
             v.imprimir();
             cout << "\n";

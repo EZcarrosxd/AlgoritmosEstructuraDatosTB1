@@ -105,6 +105,7 @@ private:
 
         Nodo<Paso>* actual = ruta.camino->getInicio();
 
+        // Lambda 11: Imprimir calle
         auto imprimirCalle = [](string id, T dist, string id2) {
             cout << " --[Calle " << id << ", dist: " << dist << " m]--> " << "[" << id2 << "]";
             };
@@ -299,6 +300,7 @@ public:
         ListaDoble<Ruta> todasLasRutas;
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 
+        // Lambda 12: Ordenar rutas por distancia (MergeSort)
         todasLasRutas.ordenar([](Ruta a, Ruta b) {
             return a.distanciaTotal <= b.distanciaTotal;
             });
@@ -323,6 +325,7 @@ public:
         ListaDoble<Ruta> todasLasRutas;
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 
+        // Lambda 13: Ordenar rutas por distancia (ShellSort)
         todasLasRutas.ordenarShellSort([](Ruta a, Ruta b) {
             return a.distanciaTotal <= b.distanciaTotal;
             });
@@ -347,6 +350,7 @@ public:
         ListaDoble<Ruta> todasLasRutas;
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 
+        // Lambda 14: Ordenar rutas por distancia (QuickSort)
         todasLasRutas.ordenarQuickSort([](Ruta a, Ruta b) {
             return a.distanciaTotal <= b.distanciaTotal;
             });

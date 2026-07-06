@@ -57,13 +57,14 @@ public:
     }
     void cambiarColor(int color) {
         HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+        // Lambda 1: Cambiar color
         auto cambiar = [=](int color) {
             SetConsoleTextAttribute(hConsole, color);
             };
         cambiar(color);
     }
     void imprimirMenu(void) {
-        // Lambda para imprimir el men� principal
+        // Lambda 2: Imprimir el men� principal
         auto imprimir = [=]() {
             System::Console::ForegroundColor = System::ConsoleColor::White;
             cout << endl << " /$$   /$$ /$$" << endl;
@@ -117,8 +118,11 @@ public:
 
             mapaCiudad->generarMapa(inter, calles);
 
+            // Lambda 3: Eliminar pasajeros
             registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
             registroPasajeros.limpiar();
+
+            // Lambda 4: Eliminar conductores
             registroConductores.recorrer([](Conductor<T>* c) { delete c; });
             registroConductores.limpiar();
 
@@ -268,7 +272,7 @@ public:
         case 6:
             cout << "\nHistorial de acciones:" << endl;
             historialAcciones.recorrerHistorial(
-                // Lambda
+                // Lambda 5: Imprimir historial de acciones
                 [](string log) { cout << "[LOG]: " << log << endl; });
             break;
 
@@ -282,12 +286,12 @@ public:
 
         case 8:
             registroPasajeros.recorrer(
-                // Lambda
+                // Lambda 6: Eliminar pasajeros
                 [](Pasajero<T>* p) { delete p; }
             );
             registroPasajeros.limpiar();
             registroConductores.recorrer(
-                // Lambda
+                // Lambda 7: Eliminar conductores
                 [](Conductor<T>* c) { delete c; }
             );
             registroConductores.limpiar();
@@ -385,7 +389,7 @@ public:
         T distanciaMinima = -1;
 
         registroConductores.recorrer(
-            // Lambda
+            // Lambda 8: Elegir conductor con menor distancia al pasajero
             [&](Conductor<T>* c) {
                 if (c->estaDisponible() && c->getPasajero() == nullptr) {
                     T dx = c->getInterseccion()->getX() - origen->getX();
@@ -403,8 +407,10 @@ public:
 
     void generarDataset() {
         mapaCiudad->generarMapa(50, 100);
+        // Lambda 9: Eliminar pasajeros
         registroPasajeros.recorrer([](Pasajero<T>* p) { delete p; });
         registroPasajeros.limpiar();
+        // Lambda 10: Eliminar conductores
         registroConductores.recorrer([](Conductor<T>* c) { delete c; });
         registroConductores.limpiar();
 
