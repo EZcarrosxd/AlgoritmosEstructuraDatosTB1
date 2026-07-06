@@ -89,7 +89,7 @@ public:
             cout << "[8]: Restaurar infraestructura vial desde disco" << endl;
             cout << "[9]: Generar Dataset Masivo" << endl;
             cout << "[10]: Mostrar tabla hash de viajes registrados" << endl;
-            cout << "[11]: Mostrar distancias de rutas ordenadas (Arbol Binario - in order)" << endl;
+            cout << "[11]: Mostrar distancias de rutas ordenadas (InOrder en Arboles)" << endl;
             cout << "[12]: Mostrar matriz y lista de adyacencia de intersecciones" << endl;
             cout << "[13]: Ordenar rutas por distancia (Shell Sort)" << endl;
             cout << "[14]: Ordenar rutas por distancia (Quick Sort)" << endl;

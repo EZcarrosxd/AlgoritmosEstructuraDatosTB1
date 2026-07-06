@@ -115,7 +115,9 @@
     <ClCompile Include="TB2.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ArbolAVL.hpp" />
     <ClInclude Include="ArbolBinarioBusqueda.hpp" />
+    <ClInclude Include="ArbolRojoNegro.hpp" />
     <ClInclude Include="Bloque de Gestión, Historial y Soporte.h" />
     <ClInclude Include="Bloque financiero.h" />
     <ClInclude Include="Calle.h" />

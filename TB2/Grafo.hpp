@@ -4,6 +4,8 @@
 #include "Intersecion.h"
 #include "Pila.h"
 #include "ArbolBinarioBusqueda.hpp"
+#include "ArbolAVL.hpp"        
+#include "ArbolRojoNegro.hpp"
 #include "MatrizAdyacencia.hpp"
 #include "ListaAdyacencia.hpp"
 #include <map>
@@ -373,28 +375,48 @@ public:
         return this->mapaGrafo;
     }
 
-    // Almacena las distancias de todas las rutas entre origen y destino
-    // en un Arbol Binario de Busqueda y las imprime de forma ordenada (in-order).
+    // Almacena las distancias de todas las rutas en el ABB original,
+    // en un Árbol AVL y en un Árbol Rojo-Negro para comparar su comportamiento in-order.
     void distanciasEnArbol(string idOrigen, string idDestino) {
         ListaDoble<Ruta> todasLasRutas;
         if (!recolectarRutas(idOrigen, idDestino, todasLasRutas)) return;
 
+        // Mantenemos intacto el modelo de árbol original
         ArbolBinario<T> arbolDistancias;
+        // Añadimos las dos implementaciones balanceadas
+        ArbolAVL<T> arbolAVL;
+        ArbolRojoNegro<T> arbolRojoNegro;
 
         int total = 0;
         Nodo<Ruta>* actual = todasLasRutas.getInicio();
         while (actual != nullptr) {
+            // Inserción en paralelo en las 3 estructuras de datos
             arbolDistancias.insertarValor(actual->elemento.distanciaTotal);
+            arbolAVL.insertarValor(actual->elemento.distanciaTotal);
+            arbolRojoNegro.insertarValor(actual->elemento.distanciaTotal);
+
             total++;
             actual = actual->siguiente;
         }
 
-        cout << "=== Distancias de las rutas de [" << idOrigen << "] a ["
-            << idDestino << "] almacenadas en el Arbol Binario ===" << endl;
-        cout << "Recorrido in-order (distancias ordenadas de menor a mayor, en metros):" << endl;
+        cout << "=== DISTANCIAS DE RUTAS ALMACENADAS EN LOS TRES ÁRBOLES ===" << endl;
+
+        // 1. Mostrar Árbol Binario original
+        cout << "\n[1] Arbol Binario de Busqueda Original (In-Orden):" << endl;
         arbolDistancias.imprimirInOrden();
         cout << endl;
-        cout << "Total de rutas encontradas: " << total << endl;
+
+        // 2. Mostrar Árbol AVL
+        cout << "\n[2] Arbol AVL (In-Orden):" << endl;
+        arbolAVL.imprimirInOrden();
+        cout << endl;
+
+        // 3. Mostrar Árbol Rojo-Negro
+        cout << "\n[3] Arbol Rojo-Negro Balanceado (In-Orden):" << endl;
+        arbolRojoNegro.imprimirInOrden();
+        cout << endl;
+
+        cout << "\nTotal de rutas procesadas en los arboles: " << total << endl;
 
         liberarRutas(todasLasRutas);
     }

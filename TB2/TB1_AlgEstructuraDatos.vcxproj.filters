@@ -104,5 +104,11 @@
     <ClInclude Include="ListaAdyacencia.hpp">
       <Filter>Archivos de encabezado\Estructuras de datos</Filter>
     </ClInclude>
+    <ClInclude Include="ArbolAVL.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
+    <ClInclude Include="ArbolRojoNegro.hpp">
+      <Filter>Archivos de encabezado\Estructuras de datos</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
